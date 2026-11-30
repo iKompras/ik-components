@@ -15,14 +15,7 @@ const getColumnLabel = (col) => {
 	return col.label || col.key || "Columna";
 };
 
-const PrintColumnsModal = ({
-	isOpen,
-	onClose,
-	mode = "pdf",
-	columns = [],
-	defaultTitle = "",
-	onConfirm,
-}) => {
+const PrintColumnsModal = ({ isOpen, onClose, mode = "pdf", columns = [], defaultTitle = "", onConfirm }) => {
 	const printableColumns = useMemo(() => {
 		return (columns || []).filter((col) => {
 			return !col.hidden && !col.multiple && !(Array.isArray(col.action) && col.action.length > 0);

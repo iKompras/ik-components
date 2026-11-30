@@ -164,6 +164,12 @@ export const COMPONENT_PROPS = {
 			description: "Modo PIN con botón automático 'Generar', ojito para alternar visibilidad e ícono de clave.",
 		},
 		{
+			name: "readOnlyInput",
+			type: "bool",
+			default: "false",
+			description: "Bloquea la escritura manual en el input manteniendo activos los botones de acción (como 'Generar' u ojito).",
+		},
+		{
 			name: "inlineLabel",
 			type: "string | node",
 			default: "undefined",
@@ -316,7 +322,12 @@ export const COMPONENT_PROPS = {
 		{ name: "handlerTable", type: "func", default: "null", description: "Callback de eventos de tabla (paginación, orden, clicks)." },
 		{ name: "loading", type: "bool", default: "false", description: "Muestra filas skeleton animadas mientras se cargan los datos." },
 		{ name: "skeletonRows", type: "number", default: "5", description: "Cantidad de filas skeleton a mostrar cuando loading es true." },
-		{ name: "printColumnsSelector", type: "bool", default: "false", description: "Abre un modal para elegir columnas y título antes de imprimir (PDF) o exportar a Excel." },
+		{
+			name: "printColumnsSelector",
+			type: "bool",
+			default: "false",
+			description: "Abre un modal para elegir columnas y título antes de imprimir (PDF) o exportar a Excel.",
+		},
 	],
 	card: [
 		{
