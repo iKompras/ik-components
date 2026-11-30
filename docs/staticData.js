@@ -241,7 +241,19 @@ export const COMPONENT_PROPS = {
 			name: "size",
 			type: '"small" | "medium" | "large"',
 			default: '"medium"',
-			description: "Tamaño y altura del componente (medium = 38px base).",
+			description: "Tamaño y altura del componente (medium = 32px base).",
+		},
+		{
+			name: "onAdd",
+			type: "func",
+			default: "undefined",
+			description: "Muestra el botón '+' integrado a la derecha y ejecuta este callback al hacer clic.",
+		},
+		{
+			name: "addButton",
+			type: "bool | object",
+			default: "false",
+			description: "Configura el botón de acción derecho: { icon, label, title, onClick, attached, variant, color, disabled, loading }.",
 		},
 		{
 			name: "options",

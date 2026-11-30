@@ -92,6 +92,8 @@ const Dropdown = forwardRef((props, ref) => {
 		idBadgeColor = "teal",
 		renderOption,
 		renderSelected,
+		onAdd,
+		addButton = false,
 		...rest
 	} = props;
 
@@ -443,7 +445,18 @@ const Dropdown = forwardRef((props, ref) => {
 		.filter(Boolean)
 		.join(" ");
 
-	const controlBoxClasses = [styles.controlBox, isMultiple ? styles.controlBoxMultiple : "", isOpen ? styles.controlBoxOpen : ""]
+	const addBtnConfig = typeof addButton === "object" && addButton !== null ? addButton : {};
+	const hasAddButton = addButton !== false && (Boolean(addButton) || typeof onAdd === "function");
+	const isAddAttached = addBtnConfig.attached !== false;
+	const isAddDisabled = Boolean(disabled || addBtnConfig.disabled || addBtnConfig.loading);
+	const addBtnVariant = addBtnConfig.variant || "default";
+
+	const controlBoxClasses = [
+		styles.controlBox,
+		isMultiple ? styles.controlBoxMultiple : "",
+		isOpen ? styles.controlBoxOpen : "",
+		hasAddButton && isAddAttached ? styles.controlBoxWithAttachedAdd : "",
+	]
 		.filter(Boolean)
 		.join(" ");
 
@@ -451,204 +464,242 @@ const Dropdown = forwardRef((props, ref) => {
 		<div className={containerClasses} style={style} ref={containerRef} onKeyDown={handleKeyDown} {...rest}>
 			{renderLabel()}
 
-			<div
-				className={controlBoxClasses}
-				onClick={handleToggleOpen}
-				role="combobox"
-				aria-expanded={isOpen}
-				aria-controls={dropdownMenuId}
-				aria-haspopup="listbox"
-				tabIndex={disabled ? -1 : 0}>
-				{/* SINGLE SELECTION */}
-				{!isMultiple && (
-					<div className={styles.contentAreaSingle}>
-						{/* Placeholder */}
-						{!selectedOption && (
-							<span className={`${styles.placeholderSingle} ${isOpen && searchQuery ? styles.hiddenText : ""}`}>{placeholder}</span>
-						)}
+			<div className={`${styles.controlRow} ${hasAddButton && !isAddAttached ? styles.controlRowDetached : ""}`}>
+				<div
+					className={controlBoxClasses}
+					onClick={handleToggleOpen}
+					role="combobox"
+					aria-expanded={isOpen}
+					aria-controls={dropdownMenuId}
+					aria-haspopup="listbox"
+					tabIndex={disabled ? -1 : 0}>
+					{/* SINGLE SELECTION */}
+					{!isMultiple && (
+						<div className={styles.contentAreaSingle}>
+							{/* Placeholder */}
+							{!selectedOption && (
+								<span className={`${styles.placeholderSingle} ${isOpen && searchQuery ? styles.hiddenText : ""}`}>{placeholder}</span>
+							)}
 
-						{/* Selected Value */}
-						{selectedOption && (
-							<span className={`${styles.selectedSingle} ${isOpen && searchQuery ? styles.hiddenText : ""}`}>
-								{renderSelected ? (
-									renderSelected(selectedOption)
-								) : (
-									<>
-										{(() => {
-											const badge = getOptionBadge(selectedOption);
-											return badge ? (
-												<span className={styles.idBadge} style={getBadgeStyle(badge.color)}>
-													{badge.content}
-												</span>
-											) : null;
-										})()}
-										{selectedOption.icon && <Icon name={selectedOption.icon} className={styles.optionIcon} />}
-										{selectedOption.flag && <i className={`${selectedOption.flag} flag ${styles.optionFlag}`} />}
-										<span className={styles.optionText}>{selectedOption.text}</span>
-									</>
-								)}
-							</span>
-						)}
-
-						{/* Native Search Input - positioned directly where placeholder is */}
-						{search && (
-							<input
-								ref={searchInputRef}
-								type="text"
-								name={name}
-								id={id}
-								className={`${styles.searchInputSingle} ${!searchQuery && selectedOption ? styles.searchInputInactiveCaret : ""}`}
-								value={isOpen ? searchQuery : ""}
-								onChange={(e) => {
-									return setSearchQuery(e.target.value);
-								}}
-								onClick={(e) => {
-									e.stopPropagation();
-									if (!isOpen) {
-										handleOpen(e);
-									}
-								}}
-								disabled={disabled}
-								autoComplete="off"
-								aria-label={label ? String(label) : placeholder}
-							/>
-						)}
-					</div>
-				)}
-
-				{/* MULTIPLE SELECTION */}
-				{isMultiple && (
-					<div className={styles.tagsWrapper}>
-						{selectedValues.map((val) => {
-							const opt = options.find((o) => {
-								return o.value === val;
-							}) || { text: val, value: val };
-							const badge = getOptionBadge(opt);
-							return (
-								<span key={val} className={styles.tag}>
-									{badge && (
-										<span className={styles.idBadgeMini} style={getBadgeStyle(badge.color)}>
-											{badge.content}
-										</span>
-									)}
-									{opt.icon && <Icon name={opt.icon} className={styles.optionIcon} />}
-									{opt.flag && <i className={`${opt.flag} flag ${styles.optionFlag}`} />}
-									<span className={styles.tagText}>{opt.text}</span>
-									{!disabled && (
-										<Icon
-											name="close"
-											className={styles.tagDeleteIcon}
-											onClick={(e) => {
-												return handleRemoveTag(e, val);
-											}}
-										/>
-									)}
-								</span>
-							);
-						})}
-
-						{/* Placeholder when no items selected */}
-						{selectedValues.length === 0 && !searchQuery && <span className={styles.placeholderMultiple}>{placeholder}</span>}
-
-						{/* Search Input in multiple mode */}
-						{search && (
-							<input
-								ref={searchInputRef}
-								type="text"
-								name={name}
-								id={id}
-								className={styles.searchInputMultiple}
-								value={searchQuery}
-								onChange={(e) => {
-									return setSearchQuery(e.target.value);
-								}}
-								onClick={(e) => {
-									e.stopPropagation();
-									if (!isOpen) {
-										handleOpen(e);
-									}
-								}}
-								disabled={disabled}
-								autoComplete="off"
-								aria-label={label ? String(label) : placeholder}
-							/>
-						)}
-					</div>
-				)}
-
-				{/* ACTION BUTTONS (CLEAR & CHEVRON / SPINNER) */}
-				<div className={styles.actionIconsGroup}>
-					{loading && <Icon name="spinner" className={styles.spinnerIcon} />}
-					{showClear && !loading && (
-						<button type="button" className={styles.clearButton} onClick={handleClear} title="Limpiar selección" aria-label="Limpiar">
-							<Icon name="close" />
-						</button>
-					)}
-					<Icon name="dropdown" className={`${styles.chevronIcon} ${isOpen ? styles.chevronIconOpen : ""}`} />
-				</div>
-			</div>
-
-			{/* FLOATING DROPDOWN LIST */}
-			{isOpen && !disabled && (
-				<ul className={styles.dropdownMenu} id={dropdownMenuId} role="listbox">
-					{visibleOptions.length === 0 ? (
-						<li className={styles.noResults}>{noResultsMessage}</li>
-					) : (
-						visibleOptions.map((opt, index) => {
-							const isSelected = isMultiple ? selectedValues.includes(opt.value) : String(currentValue) === String(opt.value);
-							const isHighlighted = highlightedIndex === index;
-							const badge = getOptionBadge(opt);
-
-							const itemClasses = [
-								styles.menuItem,
-								isSelected ? styles.menuItemActive : "",
-								isHighlighted ? styles.menuItemHover : "",
-								opt.disabled ? styles.menuItemDisabled : "",
-							]
-								.filter(Boolean)
-								.join(" ");
-
-							return (
-								<li
-									key={opt.key || opt.value}
-									className={itemClasses}
-									onClick={(e) => {
-										return handleSelectOption(e, opt);
-									}}
-									role="option"
-									aria-selected={isSelected}>
-									{/* Square Checkbox in withCheckbox mode */}
-									{hasCheckbox && <span className={`${styles.checkboxBox} ${isSelected ? styles.checkboxBoxChecked : ""}`} />}
-
-									{renderOption ? (
-										renderOption(opt, isSelected)
-									) : opt.content ? (
-										opt.content
+							{/* Selected Value */}
+							{selectedOption && (
+								<span className={`${styles.selectedSingle} ${isOpen && searchQuery ? styles.hiddenText : ""}`}>
+									{renderSelected ? (
+										renderSelected(selectedOption)
 									) : (
 										<>
-											{badge && (
-												<span className={styles.idBadge} style={getBadgeStyle(badge.color)}>
-													{badge.content}
-												</span>
-											)}
-
-											{/* Icon / Flag */}
-											{opt.icon && <Icon name={opt.icon} className={styles.optionIcon} />}
-											{opt.flag && <i className={`${opt.flag} flag ${styles.optionFlag}`} />}
-
-											{/* Text */}
-											<span className={styles.optionText}>{opt.text}</span>
-
-											{/* Description */}
-											{opt.description && <span className={styles.optionDescription}>{opt.description}</span>}
+											{(() => {
+												const badge = getOptionBadge(selectedOption);
+												return badge ? (
+													<span className={styles.idBadge} style={getBadgeStyle(badge.color)}>
+														{badge.content}
+													</span>
+												) : null;
+											})()}
+											{selectedOption.icon && <Icon name={selectedOption.icon} className={styles.optionIcon} />}
+											{selectedOption.flag && <i className={`${selectedOption.flag} flag ${styles.optionFlag}`} />}
+											<span className={styles.optionText}>{selectedOption.text}</span>
 										</>
 									)}
-								</li>
-							);
-						})
+								</span>
+							)}
+
+							{/* Native Search Input - positioned directly where placeholder is */}
+							{search && (
+								<input
+									ref={searchInputRef}
+									type="text"
+									name={name}
+									id={id}
+									className={`${styles.searchInputSingle} ${!searchQuery && selectedOption ? styles.searchInputInactiveCaret : ""}`}
+									value={isOpen ? searchQuery : ""}
+									onChange={(e) => {
+										return setSearchQuery(e.target.value);
+									}}
+									onClick={(e) => {
+										e.stopPropagation();
+										if (!isOpen) {
+											handleOpen(e);
+										}
+									}}
+									disabled={disabled}
+									autoComplete="off"
+									aria-label={label ? String(label) : placeholder}
+								/>
+							)}
+						</div>
 					)}
-				</ul>
-			)}
+
+					{/* MULTIPLE SELECTION */}
+					{isMultiple && (
+						<div className={styles.tagsWrapper}>
+							{selectedValues.map((val) => {
+								const opt = options.find((o) => {
+									return o.value === val;
+								}) || { text: val, value: val };
+								const badge = getOptionBadge(opt);
+								return (
+									<span key={val} className={styles.tag}>
+										{badge && (
+											<span className={styles.idBadgeMini} style={getBadgeStyle(badge.color)}>
+												{badge.content}
+											</span>
+										)}
+										{opt.icon && <Icon name={opt.icon} className={styles.optionIcon} />}
+										{opt.flag && <i className={`${opt.flag} flag ${styles.optionFlag}`} />}
+										<span className={styles.tagText}>{opt.text}</span>
+										{!disabled && (
+											<Icon
+												name="close"
+												className={styles.tagDeleteIcon}
+												onClick={(e) => {
+													return handleRemoveTag(e, val);
+												}}
+											/>
+										)}
+									</span>
+								);
+							})}
+
+							{/* Placeholder when no items selected */}
+							{selectedValues.length === 0 && !searchQuery && <span className={styles.placeholderMultiple}>{placeholder}</span>}
+
+							{/* Search Input in multiple mode */}
+							{search && (
+								<input
+									ref={searchInputRef}
+									type="text"
+									name={name}
+									id={id}
+									className={styles.searchInputMultiple}
+									value={searchQuery}
+									onChange={(e) => {
+										return setSearchQuery(e.target.value);
+									}}
+									onClick={(e) => {
+										e.stopPropagation();
+										if (!isOpen) {
+											handleOpen(e);
+										}
+									}}
+									disabled={disabled}
+									autoComplete="off"
+									aria-label={label ? String(label) : placeholder}
+								/>
+							)}
+						</div>
+					)}
+
+					{/* ACTION BUTTONS (CLEAR & CHEVRON / SPINNER) */}
+					<div className={styles.actionIconsGroup}>
+						{loading && <Icon name="spinner" className={styles.spinnerIcon} />}
+						{showClear && !loading && (
+							<button type="button" className={styles.clearButton} onClick={handleClear} title="Limpiar selección" aria-label="Limpiar">
+								<Icon name="close" />
+							</button>
+						)}
+						<Icon name="dropdown" className={`${styles.chevronIcon} ${isOpen ? styles.chevronIconOpen : ""}`} />
+					</div>
+				</div>
+
+				{hasAddButton && (
+					<button
+						type="button"
+						disabled={isAddDisabled}
+						title={addBtnConfig.title || (typeof addBtnConfig.label === "string" ? addBtnConfig.label : "Agregar")}
+						aria-label={addBtnConfig.title || "Agregar"}
+						className={[
+							styles.addActionBtn,
+							isAddAttached ? styles.addActionBtnAttached : styles.addActionBtnDetached,
+							styles[`addVariant_${addBtnVariant}`] || "",
+							addBtnConfig.className || "",
+						]
+							.filter(Boolean)
+							.join(" ")}
+						style={{
+							...(addBtnConfig.color ? { backgroundColor: addBtnConfig.color, borderColor: addBtnConfig.color, color: "#ffffff" } : {}),
+							...(addBtnConfig.style || {}),
+						}}
+						onClick={(e) => {
+							e.stopPropagation();
+							if (isAddDisabled) return;
+							if (typeof addBtnConfig.onClick === "function") {
+								addBtnConfig.onClick(e);
+							} else if (typeof onAdd === "function") {
+								onAdd(e);
+							}
+						}}>
+						<Icon
+							loading={Boolean(addBtnConfig.loading)}
+							name={addBtnConfig.loading ? "spinner" : addBtnConfig.icon || "plus"}
+							className={styles.addActionIcon}
+						/>
+						{addBtnConfig.label && <span className={styles.addActionLabel}>{addBtnConfig.label}</span>}
+					</button>
+				)}
+
+				{/* FLOATING DROPDOWN LIST */}
+				{isOpen && !disabled && (
+					<ul className={styles.dropdownMenu} id={dropdownMenuId} role="listbox">
+						{visibleOptions.length === 0 ? (
+							<li className={styles.noResults}>{noResultsMessage}</li>
+						) : (
+							visibleOptions.map((opt, index) => {
+								const isSelected = isMultiple ? selectedValues.includes(opt.value) : String(currentValue) === String(opt.value);
+								const isHighlighted = highlightedIndex === index;
+								const badge = getOptionBadge(opt);
+
+								const itemClasses = [
+									styles.menuItem,
+									isSelected ? styles.menuItemActive : "",
+									isHighlighted ? styles.menuItemHover : "",
+									opt.disabled ? styles.menuItemDisabled : "",
+								]
+									.filter(Boolean)
+									.join(" ");
+
+								return (
+									<li
+										key={opt.key || opt.value}
+										className={itemClasses}
+										onClick={(e) => {
+											return handleSelectOption(e, opt);
+										}}
+										role="option"
+										aria-selected={isSelected}>
+										{/* Square Checkbox in withCheckbox mode */}
+										{hasCheckbox && <span className={`${styles.checkboxBox} ${isSelected ? styles.checkboxBoxChecked : ""}`} />}
+
+										{renderOption ? (
+											renderOption(opt, isSelected)
+										) : opt.content ? (
+											opt.content
+										) : (
+											<>
+												{badge && (
+													<span className={styles.idBadge} style={getBadgeStyle(badge.color)}>
+														{badge.content}
+													</span>
+												)}
+
+												{/* Icon / Flag */}
+												{opt.icon && <Icon name={opt.icon} className={styles.optionIcon} />}
+												{opt.flag && <i className={`${opt.flag} flag ${styles.optionFlag}`} />}
+
+												{/* Text */}
+												<span className={styles.optionText}>{opt.text}</span>
+
+												{/* Description */}
+												{opt.description && <span className={styles.optionDescription}>{opt.description}</span>}
+											</>
+										)}
+									</li>
+								);
+							})
+						)}
+					</ul>
+				)}
+			</div>
 
 			{renderErrorMessage()}
 		</div>
@@ -713,6 +764,23 @@ Dropdown.propTypes = {
 	idBadgeColor: PropTypes.string,
 	renderOption: PropTypes.func,
 	renderSelected: PropTypes.func,
+	onAdd: PropTypes.func,
+	addButton: PropTypes.oneOfType([
+		PropTypes.bool,
+		PropTypes.shape({
+			icon: PropTypes.string,
+			label: PropTypes.node,
+			title: PropTypes.string,
+			onClick: PropTypes.func,
+			disabled: PropTypes.bool,
+			loading: PropTypes.bool,
+			attached: PropTypes.bool,
+			variant: PropTypes.oneOf(["default", "primary", "dark", "soft"]),
+			color: PropTypes.string,
+			className: PropTypes.string,
+			style: PropTypes.object,
+		}),
+	]),
 };
 
 export default Dropdown;
