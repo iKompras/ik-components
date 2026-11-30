@@ -202,20 +202,8 @@ const AdvancedFilter = ({
 			onClose={onClose}
 			onSuccess={onFilter}>
 			<div className={styles.wrapper}>
-				<div className={styles.toolbar}>
-					<div className={styles.statusSummary}>
-						<span className={styles.statusBadge}>
-							<Icon name="filter" style={{ margin: 0 }} />
-							<span>
-								{activeFilters.length === 0
-									? "Sin filtros activos"
-									: `${activeFilters.length} ${activeFilters.length === 1 ? "filtro activo" : "filtros activos"}`}
-							</span>
-						</span>
-						<span className={styles.helperText}>Combina uno o varios campos y presiona Enter o &quot;Aplicar filtros&quot;.</span>
-					</div>
-
-					{normalizedItems.length > 5 && (
+				{normalizedItems.length > 5 && (
+					<div className={styles.toolbar}>
 						<div className={styles.fieldSearchBox}>
 							<Icon name="search" className={styles.fieldSearchIcon} />
 							<input
@@ -239,28 +227,6 @@ const AdvancedFilter = ({
 								</button>
 							)}
 						</div>
-					)}
-				</div>
-
-				{activeFilters.length > 0 && (
-					<div className={styles.activeChipsBar}>
-						{activeFilters.map((chip) => {
-							return (
-								<span key={chip.key} className={styles.activeChip}>
-									<span className={styles.activeChipLabel}>{chip.label}:</span>
-									<span className={styles.activeChipValue}>{chip.value}</span>
-									<button
-										type="button"
-										className={styles.activeChipRemove}
-										aria-label={`Quitar filtro ${chip.label}`}
-										onClick={() => {
-											handleRemoveSingleFilter(chip.key);
-										}}>
-										×
-									</button>
-								</span>
-							);
-						})}
 					</div>
 				)}
 
