@@ -15,6 +15,7 @@ import FilterSelector from "../../../FilterSelector/FilterBar";
 
 // modals
 import AdvancedFilter from "../../Modals/AdvancedFilter";
+import PrintColumnsModal from "../../Modals/PrintColumnsModal";
 
 // utils
 import { dropdownFormat, searchKeyFormatter } from "../../Utils/functions";
@@ -47,6 +48,7 @@ const TopPlace = ({
 	topPlaceClassName,
 	hidePrintButtons = false,
 	loading = false,
+	printColumnsSelector = false,
 }) => {
 	//	hooks
 	const [searchQuery, setSearchQuery] = useState("");
@@ -59,6 +61,21 @@ const TopPlace = ({
 	const [preventExcelDowload, setPreventExcelDowload] = useState(false);
 	const [formData, setFormData] = useState({});
 	const [searchableItems, setSearchableItems] = useState(false);
+	const [printModalState, setPrintModalState] = useState({ open: false, type: "pdf" });
+	const [selectedPrintColumns, setSelectedPrintColumns] = useState(null);
+	const [customPrintTitle, setCustomPrintTitle] = useState(null);
+
+	const usePrintModal = printColumnsSelector || Boolean(get(print, "selectColumns", false));
+	const activePrintColumns = selectedPrintColumns || columns;
+	const defaultPrintHeader = get(print, "printHeader", {
+		company: "Compañía",
+		title: "Título",
+		user: "Usuario",
+	});
+	const activePrintHeader = {
+		...defaultPrintHeader,
+		title: customPrintTitle !== null ? customPrintTitle : defaultPrintHeader.title,
+	};
 
 	//	refs
 	const pdfRef = useRef();
@@ -67,7 +84,7 @@ const TopPlace = ({
 	//	useEffect
 	useEffect(() => {
 		if (preventExcelDowload) {
-			const exelData = getExelData(filteredPrintData, columns, headerDetail);
+			const exelData = getExelData(filteredPrintData, activePrintColumns, headerDetail);
 			setFormatExelData(exelData.dataExel);
 			setColumnsExel(exelData.columnExel);
 		}
@@ -125,13 +142,12 @@ const TopPlace = ({
 	const isPdfLoading = loading || preventPDFDowload || Boolean(get(print, "loadingPDF", false));
 	const isExcelLoading = loading || preventExcelDowload || Boolean(get(print, "loadingExcel", false));
 
-	const handlePDFPrint = async () => {
-		if (isPdfLoading || isExcelLoading) return;
+	const executePDFPrint = async (chosenCols = columns, chosenTitle = null) => {
 		const customOnPrint = get(print, "onPrint", null);
 		if (typeof customOnPrint === "function") {
 			setPreventPDFDowload(true);
 			try {
-				await customOnPrint();
+				await customOnPrint(chosenCols, chosenTitle);
 			} finally {
 				setPreventPDFDowload(false);
 			}
@@ -143,14 +159,12 @@ const TopPlace = ({
 		}
 	};
 
-	// EXCEL
-	const handleExcelPrint = async () => {
-		if (isPdfLoading || isExcelLoading) return;
+	const executeExcelPrint = async (chosenCols = columns, chosenTitle = null) => {
 		const customOnExcel = get(print, "onExcel", null);
 		if (typeof customOnExcel === "function") {
 			setPreventExcelDowload(true);
 			try {
-				await customOnExcel();
+				await customOnExcel(chosenCols, chosenTitle);
 			} finally {
 				setPreventExcelDowload(false);
 			}
@@ -160,6 +174,25 @@ const TopPlace = ({
 			setPreventExcelDowload(true);
 			dataHandler({ ...searchParams, rows: totalRows, page: 1 }, true);
 		}
+	};
+
+	const handlePDFPrint = async () => {
+		if (isPdfLoading || isExcelLoading) return;
+		if (usePrintModal) {
+			setPrintModalState({ open: true, type: "pdf" });
+			return;
+		}
+		await executePDFPrint(columns, null);
+	};
+
+	// EXCEL
+	const handleExcelPrint = async () => {
+		if (isPdfLoading || isExcelLoading) return;
+		if (usePrintModal) {
+			setPrintModalState({ open: true, type: "excel" });
+			return;
+		}
+		await executeExcelPrint(columns, null);
 	};
 
 	// Filter
@@ -434,7 +467,7 @@ const TopPlace = ({
 									disabled={get(searcher, "searchDisabled", false)}
 									className={`${styles.filterButton} ${
 										Object.values(formData || {}).some((v) => {
-											return !isEmpty(v);
+											return typeof v === "boolean" || typeof v === "number" || !isEmpty(v);
 										})
 											? styles.filterButtonActive
 											: ""
@@ -445,12 +478,12 @@ const TopPlace = ({
 									<Icon className={styles.filterButtonIcon} name="sliders horizontal" />
 									<span className={styles.filterButtonText}>Filtros</span>
 									{Object.values(formData || {}).filter((v) => {
-										return !isEmpty(v);
+										return typeof v === "boolean" || typeof v === "number" || !isEmpty(v);
 									}).length > 0 && (
 										<span className={styles.filterCountBadge}>
 											{
 												Object.values(formData || {}).filter((v) => {
-													return !isEmpty(v);
+													return typeof v === "boolean" || typeof v === "number" || !isEmpty(v);
 												}).length
 											}
 										</span>
@@ -522,15 +555,11 @@ const TopPlace = ({
 						<PDFRender
 							data={filteredPrintData}
 							headerDetail={headerDetail}
-							columns={columns}
+							columns={activePrintColumns}
 							sumData={sumData}
 							clickedRowColor={clickedRowColor}
 							handlerTable={handlerTable}
-							printHeader={get(print, "printHeader", {
-								company: "Compañía",
-								title: "Título",
-								user: "Usuario",
-							})}
+							printHeader={activePrintHeader}
 							customPrintHeader={print.customPrintHeader}
 							searchParams={searchParams}
 							setSearchParams={setSearchParams}
@@ -540,8 +569,30 @@ const TopPlace = ({
 				</div>
 			) : undefined}
 			{preventExcelDowload ? (
-				<CSVLink data={formatExelData} headers={columnsExel} filename={get(print, "printHeader.title", "Título")} ref={csvInstance} />
+				<CSVLink data={formatExelData} headers={columnsExel} filename={activePrintHeader.title || "Título"} ref={csvInstance} />
 			) : undefined}
+			{printModalState.open && (
+				<PrintColumnsModal
+					isOpen={printModalState.open}
+					mode={printModalState.type}
+					columns={columns}
+					defaultTitle={defaultPrintHeader.title || ""}
+					onClose={() => {
+						setPrintModalState({ open: false, type: "pdf" });
+					}}
+					onConfirm={(chosenCols, chosenTitle) => {
+						const exportType = printModalState.type;
+						setSelectedPrintColumns(chosenCols);
+						setCustomPrintTitle(chosenTitle);
+						setPrintModalState({ open: false, type: "pdf" });
+						if (exportType === "excel") {
+							executeExcelPrint(chosenCols, chosenTitle);
+						} else {
+							executePDFPrint(chosenCols, chosenTitle);
+						}
+					}}
+				/>
+			)}
 			{openAvancedFilter && (
 				<AdvancedFilter
 					onClose={() => {
@@ -587,6 +638,7 @@ TopPlace.propTypes = {
 	hidePrintButtons: PropTypes.bool,
 	extraAddButtons: PropTypes.node,
 	loading: PropTypes.bool,
+	printColumnsSelector: PropTypes.bool,
 };
 
 export default TopPlace;

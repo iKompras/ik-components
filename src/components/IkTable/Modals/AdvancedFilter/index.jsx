@@ -5,6 +5,7 @@ import PropTypes from "prop-types";
 
 // Components
 import IkModal from "../../../IkModal";
+import Dropdown from "../../../Dropdown";
 import InputDateRange from "../../components/InputDateRange";
 
 // utils
@@ -12,6 +13,11 @@ import { searchKeyFormatter } from "../../Utils/functions";
 
 // Styles
 import styles from "./styles.module.css";
+
+const hasFilterValue = (val) => {
+	if (typeof val === "boolean" || typeof val === "number") return true;
+	return !isEmpty(val);
+};
 
 const AdvancedFilter = ({
 	onClose,
@@ -74,16 +80,22 @@ const AdvancedFilter = ({
 	const activeFilters = useMemo(() => {
 		return Object.entries(formData || {})
 			.filter(([, val]) => {
-				return !isEmpty(val);
+				return hasFilterValue(val);
 			})
 			.map(([key, val]) => {
 				const matched = normalizedItems.find((item) => {
 					return item.key.split(",").join(".") === key;
 				});
+				let formattedVal = String(val);
+				if (typeof val === "boolean") {
+					formattedVal = val ? get(matched, "boolLabels.true", "Sí") : get(matched, "boolLabels.false", "No");
+				} else if (typeof val === "object") {
+					formattedVal = `${val.startDate || ""} - ${val.endDate || ""}`;
+				}
 				return {
 					key,
 					label: matched?.label || key,
-					value: typeof val === "object" ? `${val.startDate || ""} - ${val.endDate || ""}` : String(val),
+					value: formattedVal,
 				};
 			});
 	}, [formData, normalizedItems]);
@@ -93,7 +105,7 @@ const AdvancedFilter = ({
 		let validFormData = {};
 
 		Object.entries(formData || {}).forEach(([key, value]) => {
-			if (!isEmpty(value)) {
+			if (hasFilterValue(value)) {
 				validFilter = true;
 				validFormData = { ...validFormData, [key]: value };
 			}
@@ -111,11 +123,41 @@ const AdvancedFilter = ({
 		}
 	};
 
-	const inputGenerator = ({ key, label, format }) => {
+	const inputGenerator = ({ key, label, format, boolLabels, filterOptions }) => {
 		const validKey = key.split(",").join(".");
 		const currentVal = get(formData, `${validKey}`, "");
 
 		switch (format) {
+			case "boolean":
+			case "bool": {
+				const trueLabel = get(boolLabels, "true", "Sí");
+				const falseLabel = get(boolLabels, "false", "No");
+				const boolOptions =
+					Array.isArray(filterOptions) && filterOptions.length > 0
+						? filterOptions
+						: [
+								{ key: "true", value: true, text: trueLabel },
+								{ key: "false", value: false, text: falseLabel },
+						  ];
+
+				return (
+					<div key={validKey} className={styles.fieldCard}>
+						<Dropdown
+							label={label}
+							placeholder="Seleccionar..."
+							options={boolOptions}
+							value={currentVal === "" || currentVal === undefined ? null : currentVal}
+							search={false}
+							clearable
+							fluid
+							onChange={(e, { value }) => {
+								handleInput(value === null || value === undefined ? "" : value, validKey);
+							}}
+						/>
+					</div>
+				);
+			}
+
 			case "dateTime":
 			case "date":
 				return (

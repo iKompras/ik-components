@@ -66,6 +66,7 @@ const IkTable = ({
 	downloadFileFetcher,
 	loading = false,
 	skeletonRows = 5,
+	printColumnsSelector = false,
 }) => {
 	// hooks
 	const [searchParams, setSearchParams] = useState({ rows: 10, page: 1 });
@@ -128,6 +129,7 @@ const IkTable = ({
 					topPlaceClassName={topPlaceClassName}
 					hidePrintButtons={hidePrintButtons}
 					loading={loading}
+					printColumnsSelector={printColumnsSelector}
 				/>
 			)}
 			{mobileCardView && (
@@ -282,6 +284,7 @@ IkTable.propTypes = {
 	downloadFileFetcher: PropTypes.func,
 	loading: PropTypes.bool,
 	skeletonRows: PropTypes.number,
+	printColumnsSelector: PropTypes.bool,
 };
 
 export default IkTable;
