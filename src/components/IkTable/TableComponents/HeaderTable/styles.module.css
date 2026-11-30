@@ -1,10 +1,14 @@
 .headerTable {
 	position: sticky;
-	top: 0px;
-	z-index: 9;
+	top: 0;
+	z-index: 10;
+	background-color: #f8fafc;
 }
 
 .tableCellHeader {
+	position: sticky;
+	top: 0;
+	z-index: 10;
 	cursor: pointer !important;
 	padding: 0.625rem 0.75rem !important;
 	font-weight: 600 !important;
@@ -13,6 +17,7 @@
 	letter-spacing: 0.01em;
 	border-bottom: 1px solid #e2e8f0 !important;
 	vertical-align: inherit !important;
+	background-clip: padding-box;
 	transition: background-color 0.15s ease;
 }
 

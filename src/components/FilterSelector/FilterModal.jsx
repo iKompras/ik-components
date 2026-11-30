@@ -414,6 +414,7 @@ const FilterModal = ({
 						dataHandler={loadData}
 						loading={isLoading}
 						skeletonRows={pageSize}
+						scrollBody
 						showAddButton={false}
 						hidePrintButtons
 						print={{ printable: false, visiblePDF: false, visibleExcel: false }}
