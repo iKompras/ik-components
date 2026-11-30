@@ -14,7 +14,8 @@ const IkTableSection = () => {
 	const handleData = (params = {}) => {
 		const reserved = ["rows", "page", "orderKey", "orderDir", "fields"];
 		const activeKeys = Object.keys(params).filter((k) => {
-			return !reserved.includes(k) && params[k];
+			if (reserved.includes(k)) return false;
+			return typeof params[k] === "boolean" || typeof params[k] === "number" || Boolean(params[k]);
 		});
 		if (activeKeys.length === 0) {
 			setFilteredData(IK_TABLE_SAMPLE_DATA);
@@ -22,6 +23,9 @@ const IkTableSection = () => {
 		}
 		const next = IK_TABLE_SAMPLE_DATA.filter((row) => {
 			return activeKeys.every((field) => {
+				if (typeof params[field] === "boolean") {
+					return Boolean(row[field]) === params[field];
+				}
 				const q = String(params[field]).toLowerCase().trim();
 				if (field === "all") {
 					return Object.values(row).some((val) => {
@@ -90,6 +94,7 @@ const IkTableSection = () => {
 						addButton={{ label: "Nuevo Usuario", icon: "plus" }}
 						onAddButtonClick={handleAddClick}
 						searcher={{ placeholder: "Buscar usuarios...", show: true }}
+						printColumnsSelector
 						print={{
 							printable: true,
 							visiblePDF: true,

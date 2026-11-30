@@ -23,14 +23,15 @@ export const IK_TABLE_COLUMNS = [
 	{ key: "email", label: "Correo Electrónico", order: true },
 	{ key: "role", label: "Rol", order: true },
 	{ key: "status", label: "Estado", format: "label", order: true },
+	{ key: "verified", label: "Verificado", format: "boolean", boolLabels: { true: "Sí", false: "No" }, order: true },
 ];
 
 export const IK_TABLE_SAMPLE_DATA = [
-	{ id: 1, name: "Jeremy Reyes", email: "jeremy@ikompras.com", role: "Super Admin", status: "Activo" },
-	{ id: 2, name: "Ana Torres", email: "ana.torres@ikompras.com", role: "Supervisor", status: "Activo" },
-	{ id: 3, name: "Carlos López", email: "carlos.l@ikompras.com", role: "Agente de Soporte", status: "Inactivo" },
-	{ id: 4, name: "María Gómez", email: "maria.g@ikompras.com", role: "Ventas", status: "Activo" },
-	{ id: 5, name: "Pedro Soto", email: "pedro.s@ikompras.com", role: "Desarrollador", status: "Activo" },
+	{ id: 1, name: "Jeremy Reyes", email: "jeremy@ikompras.com", role: "Super Admin", status: "Activo", verified: true },
+	{ id: 2, name: "Ana Torres", email: "ana.torres@ikompras.com", role: "Supervisor", status: "Activo", verified: true },
+	{ id: 3, name: "Carlos López", email: "carlos.l@ikompras.com", role: "Agente de Soporte", status: "Inactivo", verified: false },
+	{ id: 4, name: "María Gómez", email: "maria.g@ikompras.com", role: "Ventas", status: "Activo", verified: true },
+	{ id: 5, name: "Pedro Soto", email: "pedro.s@ikompras.com", role: "Desarrollador", status: "Activo", verified: false },
 ];
 
 export const SIDEBAR_SAMPLE_MENU = [
@@ -161,6 +162,12 @@ export const COMPONENT_PROPS = {
 			type: "bool",
 			default: "false",
 			description: "Modo PIN con botón automático 'Generar', ojito para alternar visibilidad e ícono de clave.",
+		},
+		{
+			name: "readOnlyInput",
+			type: "bool",
+			default: "false",
+			description: "Bloquea la escritura manual en el input manteniendo activos los botones de acción (como 'Generar' u ojito).",
 		},
 		{
 			name: "inlineLabel",
@@ -315,6 +322,12 @@ export const COMPONENT_PROPS = {
 		{ name: "handlerTable", type: "func", default: "null", description: "Callback de eventos de tabla (paginación, orden, clicks)." },
 		{ name: "loading", type: "bool", default: "false", description: "Muestra filas skeleton animadas mientras se cargan los datos." },
 		{ name: "skeletonRows", type: "number", default: "5", description: "Cantidad de filas skeleton a mostrar cuando loading es true." },
+		{
+			name: "printColumnsSelector",
+			type: "bool",
+			default: "false",
+			description: "Abre un modal para elegir columnas y título antes de imprimir (PDF) o exportar a Excel.",
+		},
 	],
 	card: [
 		{

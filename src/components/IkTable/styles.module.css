@@ -77,7 +77,7 @@
 	font-size: 0.875rem;
 }
 
-.modernTable:global(.ui.striped.table)> :global(tbody)> :global(tr:nth-child(2n)) {
+.modernTable:global(.ui.striped.table) > :global(tbody) > :global(tr:nth-child(2n)) {
 	background-color: #f8fafc;
 }
 

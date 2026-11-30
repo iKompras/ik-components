@@ -43,6 +43,7 @@ const Input = forwardRef((props, ref) => {
 		hideDropdown = false,
 		hideGenerate = false,
 		readOnly = false,
+		readOnlyInput = false,
 		watch = false,
 		isWatch = false,
 		mode,
@@ -420,7 +421,7 @@ const Input = forwardRef((props, ref) => {
 			<input
 				ref={ref || input}
 				required={required}
-				readOnly={Boolean(readOnly || watch || isWatch || mode === "Watch" || mode === "watch")}
+				readOnly={Boolean(readOnlyInput || readOnly || watch || isWatch || mode === "Watch" || mode === "watch")}
 				disabled={isBlocked}
 			/>
 
@@ -539,6 +540,7 @@ Input.propTypes = {
 	hideDropdown: PropTypes.bool,
 	hideGenerate: PropTypes.bool,
 	readOnly: PropTypes.bool,
+	readOnlyInput: PropTypes.bool,
 	watch: PropTypes.bool,
 	isWatch: PropTypes.bool,
 	mode: PropTypes.string,
