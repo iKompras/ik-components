@@ -458,6 +458,60 @@ const DropdownSection = () => {
 							/>
 						</div>
 					</div>
+
+					{/* Caso 6: Botón de Añadir Integrado (onAdd / addButton) */}
+					<div className={styles.demoCard}>
+						<div className={styles.demoHeader}>
+							<h4 className={styles.demoTitle}>
+								<Icon name="plus square outline" /> 6. Botón de Añadir Integrado (onAdd / addButton)
+							</h4>
+							<p className={styles.demoDesc}>
+								Permite acoplar un botón de creación rápida a la derecha del selector, alineado exactamente a su misma altura (
+								<code>default</code>, <code>dark</code>, <code>primary</code>, <code>soft</code>, con o sin etiqueta y modo{" "}
+								<code>attached</code>).
+							</p>
+						</div>
+						<div className={styles.demoBody} style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+							<Dropdown
+								label="Departamento (Default pegado):"
+								placeholder="Seleccionar departamento (Ej. Ventas)"
+								options={ROLE_OPTIONS}
+								onAdd={() => {
+									// eslint-disable-next-line no-alert
+									window.alert("¡Nuevo departamento!");
+								}}
+							/>
+							<Dropdown
+								label="Departamento (Dark + separado):"
+								placeholder="Seleccionar departamento..."
+								options={ROLE_OPTIONS}
+								addButton={{
+									icon: "plus",
+									variant: "dark",
+									attached: false,
+									title: "Crear departamento",
+									onClick: () => {
+										// eslint-disable-next-line no-alert
+										window.alert("¡Crear departamento (dark)!");
+									},
+								}}
+							/>
+							<Dropdown
+								label="Departamento (Primary + texto):"
+								placeholder="Seleccionar departamento..."
+								options={ROLE_OPTIONS}
+								addButton={{
+									icon: "plus",
+									label: "Nuevo",
+									variant: "primary",
+									onClick: () => {
+										// eslint-disable-next-line no-alert
+										window.alert("¡Nuevo departamento (primary)!");
+									},
+								}}
+							/>
+						</div>
+					</div>
 				</div>
 			</div>
 
