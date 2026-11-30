@@ -62,6 +62,7 @@ const IkTable = ({
 	topPlaceClassName = "", // Clase CSS personalizada para TopPlace
 	hidePrintButtons = false, // Oculta los botones de imprimir PDF y Excel
 	scrollBody = false, // Envuelve la tabla en un contenedor con scroll para que solo el body haga scroll
+	scrollHeight = null,
 	downloadFileFetcher,
 	loading = false,
 	skeletonRows = 5,
@@ -170,7 +171,8 @@ const IkTable = ({
 			<div
 				className={`${scrollBody ? styles.tableScroll : ""} ${styles.tableScrollWrapper} ${
 					visiblePagination ? styles.tableScrollWrapperWithFooter : ""
-				}`}>
+				}`}
+				style={scrollBody && scrollHeight ? { maxHeight: scrollHeight } : undefined}>
 				<Table
 					sortable
 					celled
@@ -276,6 +278,7 @@ IkTable.propTypes = {
 	topPlaceClassName: PropTypes.string,
 	hidePrintButtons: PropTypes.bool,
 	scrollBody: PropTypes.bool,
+	scrollHeight: PropTypes.string,
 	downloadFileFetcher: PropTypes.func,
 	loading: PropTypes.bool,
 	skeletonRows: PropTypes.number,

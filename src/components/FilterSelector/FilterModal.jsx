@@ -415,6 +415,7 @@ const FilterModal = ({
 						loading={isLoading}
 						skeletonRows={pageSize}
 						scrollBody
+						scrollHeight="min(460px, calc(100vh - 310px))"
 						showAddButton={false}
 						hidePrintButtons
 						print={{ printable: false, visiblePDF: false, visibleExcel: false }}
