@@ -423,6 +423,8 @@ const Input = forwardRef((props, ref) => {
 				required={required}
 				readOnly={Boolean(readOnlyInput || readOnly || watch || isWatch || mode === "Watch" || mode === "watch")}
 				disabled={isBlocked}
+				tabIndex={readOnlyInput ? -1 : undefined}
+				style={readOnlyInput ? { pointerEvents: "none", userSelect: "none" } : undefined}
 			/>
 
 			{/* BOTÓN CLEAR ('x') */}
