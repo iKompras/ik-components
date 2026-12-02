@@ -11,6 +11,8 @@ export const COMPONENTS_DATA = [
 	{ id: "input", name: "Input", category: "Componentes", tag: "Formularios" },
 	{ id: "dropdown", name: "Dropdown", category: "Componentes", tag: "Formularios & Selección" },
 	{ id: "filter-selector", name: "FilterSelector", category: "Componentes", tag: "Filtros & Búsqueda" },
+	{ id: "selector-time", name: "SelectorTime", category: "Componentes", tag: "Fecha & Hora" },
+	{ id: "calendar", name: "Calendar", category: "Componentes", tag: "Rango de Fechas" },
 	{ id: "toggle", name: "Toggle", category: "Componentes", tag: "Formularios & Switch" },
 	{ id: "color-picker", name: "ColorPicker", category: "Componentes", tag: "Formularios & Color" },
 	{ id: "sidebar", name: "SideBar", category: "Componentes", tag: "Navegación" },
@@ -548,6 +550,118 @@ export const COMPONENT_PROPS = {
 			description: "Props retrocompatibles heredadas de versiones anteriores de FileManager.",
 		},
 	],
+	calendar: [
+		{
+			name: "dateFrom / dateTo",
+			type: "string",
+			default: '""',
+			description: "Fechas de inicio y fin del rango en formato 'YYYY-MM-DD'.",
+		},
+		{
+			name: "onChange",
+			type: "func",
+			default: "undefined",
+			description: "Callback al seleccionar días: ({ dateFrom, dateTo }) => void.",
+		},
+		{
+			name: "selectionMode",
+			type: '"range" | "single"',
+			default: '"range"',
+			description: "Permite seleccionar un rango de días (Desde - Hasta) o un único día.",
+		},
+		{
+			name: "numberOfMonths",
+			type: "1 | 2",
+			default: "1",
+			description: "Cantidad de meses visibles simultáneamente en el calendario.",
+		},
+		{
+			name: "min / max",
+			type: "string",
+			default: "undefined",
+			description: "Límites mínimo y máximo permitidos ('YYYY-MM-DD').",
+		},
+		{
+			name: "showSummary / showFooter",
+			type: "bool",
+			default: "true",
+			description: "Muestra u oculta la barra superior de rango y el pie con botones Hoy/Limpiar.",
+		},
+		{
+			name: "label / required / info / error",
+			type: "string / bool / object",
+			default: "undefined",
+			description: "Etiqueta superior, indicador obligatorio (*), tooltip informativo y error.",
+		},
+		{
+			name: "disabled / fluid",
+			type: "bool",
+			default: "false",
+			description: "Deshabilita la interacción o expande el ancho al 100%.",
+		},
+	],
+	selectorTime: [
+		{
+			name: "type",
+			type: '"date" | "time" | "datetime" | "datetime-local"',
+			default: '"date"',
+			description: "Modo del selector: solo fecha, solo hora, o fecha y hora combinados.",
+		},
+		{
+			name: "value",
+			type: "string | object | Date",
+			default: "undefined",
+			description: "Valor controlado ('YYYY-MM-DD', 'HH:mm', 'YYYY-MM-DDTHH:mm' o Moment/Date).",
+		},
+		{
+			name: "onChange",
+			type: "func",
+			default: "undefined",
+			description: "Callback al cambiar el valor: (e, { name, value }) => void.",
+		},
+		{
+			name: "use12Hours",
+			type: "bool",
+			default: "false",
+			description: "Muestra selector de hora en formato 12h (AM/PM) en lugar de 24h.",
+		},
+		{
+			name: "minuteStep",
+			type: "number",
+			default: "1",
+			description: "Intervalo de minutos en la columna de selección (ej. 5, 10, 15, 30).",
+		},
+		{
+			name: "minDate / maxDate",
+			type: "string | object | Date",
+			default: "undefined",
+			description: "Límites mínimo y máximo de fecha seleccionable en el calendario.",
+		},
+		{
+			name: "displayFormat / valueFormat",
+			type: "string",
+			default: "undefined",
+			description: "Formatos Moment personalizados para mostrar en pantalla y emitir en onChange.",
+		},
+		{
+			name: "label / required / info",
+			type: "string / bool",
+			default: "undefined",
+			description: "Etiqueta superior, indicador obligatorio (*) y tooltip informativo.",
+		},
+		{
+			name: "disabled / readOnly / mode",
+			type: "bool / string",
+			default: "false",
+			description: "Bloquea la interacción (también compatible con mode='Watch' y watch/isWatch).",
+		},
+		{
+			name: "rounded / hideClear / error",
+			type: "bool / string / object",
+			default: "false",
+			description: "Bordes redondeados, oculta el botón limpiar y muestra estado de error.",
+		},
+	],
 	colorPicker: [
 		{
 			name: "value / currentColor",
@@ -693,6 +807,46 @@ export const COMPONENT_PROPS = {
 		},
 		{ name: "pageSize", type: "number", default: "5", description: "Filas por página en el modo modal." },
 	],
+	selectorTime: `import { SelectorTime } from '@ikompras/ik-components';
+
+// 1. Solo Fecha
+<SelectorTime
+  type="date"
+  label="Fecha de inicio:"
+  value={date}
+  onChange={(e, { value }) => setDate(value)}
+/>
+
+// 2. Solo Hora (ej. Límite de Horas)
+<SelectorTime
+  type="time"
+  label="Hora desde:"
+  name="startHour"
+  value={startHour}
+  onChange={(e, { value }) => setStartHour(value)}
+/>
+
+// 3. Fecha y Hora combinados (12h y paso de 15 min)
+<SelectorTime
+  type="datetime"
+  label="Vigencia hasta:"
+  use12Hours
+  minuteStep={15}
+  value={dateTime}
+  onChange={(e, { value }) => setDateTime(value)}
+/>`,
+	calendar: `import { Calendar } from '@ikompras/ik-components';
+
+const [range, setRange] = useState({ dateFrom: '', dateTo: '' });
+
+// Calendario siempre abierto para seleccionar rango (1 o 2 meses)
+<Calendar
+  label="Selecciona el período"
+  dateFrom={range.dateFrom}
+  dateTo={range.dateTo}
+  onChange={setRange}
+  numberOfMonths={2}
+/>`,
 };
 
 export const CODE_SNIPPETS = {
@@ -1123,5 +1277,45 @@ const [files, setFiles] = useState([
   fields={fields}
   debounceMs={250}
   onChange={(query, { field }) => fetchTasks({ query, field })}
+/>`,
+	selectorTime: `import { SelectorTime } from '@ikompras/ik-components';
+
+// 1. Solo Fecha
+<SelectorTime
+  type="date"
+  label="Fecha de inicio:"
+  value={date}
+  onChange={(e, { value }) => setDate(value)}
+/>
+
+// 2. Solo Hora (ej. Límite de Horas)
+<SelectorTime
+  type="time"
+  label="Hora desde:"
+  name="startHour"
+  value={startHour}
+  onChange={(e, { value }) => setStartHour(value)}
+/>
+
+// 3. Fecha y Hora combinados (12h y paso de 15 min)
+<SelectorTime
+  type="datetime"
+  label="Vigencia hasta:"
+  use12Hours
+  minuteStep={15}
+  value={dateTime}
+  onChange={(e, { value }) => setDateTime(value)}
+/>`,
+	calendar: `import { Calendar } from '@ikompras/ik-components';
+
+const [range, setRange] = useState({ dateFrom: '', dateTo: '' });
+
+// Calendario siempre abierto para seleccionar rango (1 o 2 meses)
+<Calendar
+  label="Selecciona el período"
+  dateFrom={range.dateFrom}
+  dateTo={range.dateTo}
+  onChange={setRange}
+  numberOfMonths={2}
 />`,
 };

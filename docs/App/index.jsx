@@ -18,6 +18,8 @@ import ColorPickerSection from "../sections/ColorPickerSection";
 import FileManagerSection from "../sections/FileManagerSection";
 import DropdownSection from "../sections/DropdownSection";
 import FilterSelectorSection from "../sections/FilterSelectorSection";
+import SelectorTimeSection from "../sections/SelectorTimeSection";
+import CalendarSection from "../sections/CalendarSection";
 
 import styles from "./styles.module.css";
 
@@ -31,6 +33,8 @@ const SECTIONS_MAP = {
 	"file-manager": <FileManagerSection />,
 	dropdown: <DropdownSection />,
 	"filter-selector": <FilterSelectorSection />,
+	"selector-time": <SelectorTimeSection />,
+	calendar: <CalendarSection />,
 	toggle: <ToggleSection />,
 	"color-picker": <ColorPickerSection />,
 	text: <TextSection />,
