@@ -11,6 +11,7 @@ const CalendarSection = () => {
 	const [range, setRange] = useState({ dateFrom: "", dateTo: "" });
 	const [selectionMode, setSelectionMode] = useState("range");
 	const [numberOfMonths, setNumberOfMonths] = useState(1);
+	const [size, setSize] = useState("medium");
 	const [showSummary, setShowSummary] = useState(true);
 	const [showFooter, setShowFooter] = useState(true);
 	const [disabled, setDisabled] = useState(false);
@@ -38,6 +39,7 @@ const CalendarSection = () => {
 							onChange={setRange}
 							selectionMode={selectionMode}
 							numberOfMonths={numberOfMonths}
+							size={size}
 							showSummary={showSummary}
 							showFooter={showFooter}
 							disabled={disabled}
@@ -81,6 +83,19 @@ const CalendarSection = () => {
 							className={`${styles.optionBtn} ${numberOfMonths === 2 ? styles.optionBtnActive : ""}`}>
 							2 Meses
 						</button>
+						{["small", "medium", "large"].map((s) => {
+							return (
+								<button
+									type="button"
+									key={s}
+									onClick={() => {
+										setSize(s);
+									}}
+									className={`${styles.optionBtn} ${size === s ? styles.optionBtnActive : ""}`}>
+									{s}
+								</button>
+							);
+						})}
 						<button
 							type="button"
 							onClick={() => {

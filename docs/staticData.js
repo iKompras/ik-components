@@ -599,6 +599,12 @@ export const COMPONENT_PROPS = {
 			default: "false",
 			description: "Deshabilita la interacción o expande el ancho al 100%.",
 		},
+		{
+			name: "size",
+			type: '"small" | "medium" | "large"',
+			default: '"medium"',
+			description: "Tamaño visual del calendario (compacto, estándar o grande).",
+		},
 	],
 	selectorTime: [
 		{
@@ -638,6 +644,18 @@ export const COMPONENT_PROPS = {
 			description: "Límites mínimo y máximo de fecha seleccionable en el calendario.",
 		},
 		{
+			name: "minTime / maxTime",
+			type: "string | object | Date",
+			default: "undefined",
+			description: "Límites mínimo y máximo de hora seleccionable (ej. '12:30' o el valor de otro SelectorTime).",
+		},
+		{
+			name: "hideDisabledOptions",
+			type: "bool",
+			default: "true",
+			description: "Oculta las horas y minutos fuera de minTime/maxTime (si es false, los muestra deshabilitados).",
+		},
+		{
 			name: "displayFormat / valueFormat",
 			type: "string",
 			default: "undefined",
@@ -660,6 +678,12 @@ export const COMPONENT_PROPS = {
 			type: "bool / string / object",
 			default: "false",
 			description: "Bordes redondeados, oculta el botón limpiar y muestra estado de error.",
+		},
+		{
+			name: "size",
+			type: '"small" | "medium" | "large"',
+			default: '"medium"',
+			description: "Altura y tamaño del input (small: 32px, medium: 38px, large: 44px) alineado con Input y ColorPicker.",
 		},
 	],
 	colorPicker: [

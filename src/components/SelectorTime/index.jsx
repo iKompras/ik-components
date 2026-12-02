@@ -19,6 +19,10 @@ import {
 	getHoursList,
 	to12HourParts,
 	to24Hour,
+	isTimeOutOfRange,
+	isHourOutOfRange,
+	isPeriodOutOfRange,
+	clampTimeToBounds,
 } from "./utils";
 import styles from "./styles.module.css";
 
@@ -49,10 +53,14 @@ const SelectorTime = ({
 	modalOption,
 	rounded = false,
 	fluid = true,
+	size = "medium",
 	hideClear = false,
 	error,
 	minDate,
 	maxDate,
+	minTime,
+	maxTime,
+	hideDisabledOptions = true,
 	minuteStep = 1,
 	use12Hours = false,
 	displayFormat,
@@ -224,6 +232,15 @@ const SelectorTime = ({
 		}
 	};
 
+	const isValueAllowed = (candidateMoment) => {
+		if (!candidateMoment || !candidateMoment.isValid()) return false;
+		if (pickerType !== "time" && isDayDisabled(candidateMoment, minDate, maxDate)) return false;
+		if (pickerType !== "date" && isTimeOutOfRange(candidateMoment.hour(), candidateMoment.minute(), minTime, maxTime)) {
+			return false;
+		}
+		return true;
+	};
+
 	const handleInputChange = (e) => {
 		if (isBlocked) return;
 		const nextText = e.target.value;
@@ -236,10 +253,7 @@ const SelectorTime = ({
 		}
 
 		const parsed = parseTypedInput(nextText, pickerType, use12Hours, valueFormat);
-		if (parsed) {
-			if (pickerType !== "time" && isDayDisabled(parsed, minDate, maxDate)) {
-				return;
-			}
+		if (parsed && isValueAllowed(parsed)) {
 			setViewDate(parsed.clone());
 			setDraftMoment(parsed.clone());
 			emitChange(parsed, e);
@@ -257,7 +271,7 @@ const SelectorTime = ({
 			return;
 		}
 		const parsed = parseTypedInput(trimmed, pickerType, use12Hours, valueFormat);
-		if (parsed && (pickerType === "time" || !isDayDisabled(parsed, minDate, maxDate))) {
+		if (parsed && isValueAllowed(parsed)) {
 			setViewDate(parsed.clone());
 			setDraftMoment(parsed.clone());
 			emitChange(parsed, e);
@@ -286,23 +300,26 @@ const SelectorTime = ({
 			const { period } = to12HourParts(base.hour());
 			nextHour24 = to24Hour(hourVal, period);
 		}
-		const next = base.hour(nextHour24).second(0);
+		if (isHourOutOfRange(nextHour24, minTime, maxTime)) return;
+		const next = clampTimeToBounds(base.hour(nextHour24).second(0), minTime, maxTime);
 		setDraftMoment(next);
 		emitChange(next, e);
 	};
 
 	const handleSelectMinute = (minuteVal, e) => {
 		const base = activeMoment ? activeMoment.clone() : draftMoment.clone();
+		if (isTimeOutOfRange(base.hour(), minuteVal, minTime, maxTime)) return;
 		const next = base.minute(minuteVal).second(0);
 		setDraftMoment(next);
 		emitChange(next, e);
 	};
 
 	const handleSelectPeriod = (period, e) => {
+		if (isPeriodOutOfRange(period, minTime, maxTime)) return;
 		const base = activeMoment ? activeMoment.clone() : draftMoment.clone();
 		const { hour12 } = to12HourParts(base.hour());
 		const nextHour24 = to24Hour(hour12, period);
-		const next = base.hour(nextHour24).second(0);
+		const next = clampTimeToBounds(base.hour(nextHour24).second(0), minTime, maxTime);
 		setDraftMoment(next);
 		emitChange(next, e);
 	};
@@ -312,9 +329,10 @@ const SelectorTime = ({
 		if (pickerType !== "time" && isDayDisabled(now, minDate, maxDate)) {
 			return;
 		}
-		setViewDate(now.clone());
-		setDraftMoment(now.clone());
-		emitChange(now, e);
+		const clamped = pickerType !== "date" ? clampTimeToBounds(now, minTime, maxTime) : now;
+		setViewDate(clamped.clone());
+		setDraftMoment(clamped.clone());
+		emitChange(clamped, e);
 		if (pickerType === "date") {
 			setIsOpen(false);
 		}
@@ -411,16 +429,41 @@ const SelectorTime = ({
 		return getMinutesList(minuteStep);
 	}, [minuteStep]);
 
-	const currentTimeRef = activeMoment || draftMoment;
+	const currentTimeRef = activeMoment || clampTimeToBounds(draftMoment, minTime, maxTime);
 	const currentHour24 = currentTimeRef.hour();
 	const currentMinute = currentTimeRef.minute();
 	const { hour12: currentHour12, period: currentPeriod } = to12HourParts(currentHour24);
 
+	const visibleHours = useMemo(() => {
+		if (!hideDisabledOptions) return hoursList;
+		return hoursList.filter((h) => {
+			const h24 = use12Hours ? to24Hour(h, currentPeriod) : h;
+			return !isHourOutOfRange(h24, minTime, maxTime);
+		});
+	}, [hoursList, hideDisabledOptions, use12Hours, currentPeriod, minTime, maxTime]);
+
+	const visibleMinutes = useMemo(() => {
+		if (!hideDisabledOptions) return minutesList;
+		return minutesList.filter((m) => {
+			return !isTimeOutOfRange(currentHour24, m, minTime, maxTime);
+		});
+	}, [minutesList, hideDisabledOptions, currentHour24, minTime, maxTime]);
+
+	const visiblePeriods = useMemo(() => {
+		const periods = ["AM", "PM"];
+		if (!hideDisabledOptions) return periods;
+		return periods.filter((p) => {
+			return !isPeriodOutOfRange(p, minTime, maxTime);
+		});
+	}, [hideDisabledOptions, minTime, maxTime]);
+
 	const showCalendar = pickerType === "date" || pickerType === "datetime";
 	const showTime = pickerType === "time" || pickerType === "datetime";
 
+	const sizeClass = styles[`size_${size}`] || styles.size_medium;
+
 	return (
-		<div ref={containerRef} className={`${styles.container} ${fluid ? styles.fluid : ""} ${className}`.trim()} style={style}>
+		<div ref={containerRef} className={`${styles.container} ${fluid ? styles.fluid : ""} ${sizeClass} ${className}`.trim()} style={style}>
 			{renderLabel()}
 
 			<div
@@ -646,12 +689,15 @@ const SelectorTime = ({
 									<div className={styles.timeColumn}>
 										<div className={styles.timeColLabel}>Hr</div>
 										<div ref={hourListRef} className={styles.timeScrollList}>
-											{hoursList.map((h) => {
+											{visibleHours.map((h) => {
+												const h24 = use12Hours ? to24Hour(h, currentPeriod) : h;
+												const disabledHour = isHourOutOfRange(h24, minTime, maxTime);
 												const isSelected = Boolean(activeMoment) && (use12Hours ? currentHour12 === h : currentHour24 === h);
 												return (
 													<button
 														type="button"
 														key={h}
+														disabled={disabledHour}
 														data-selected={isSelected ? "true" : "false"}
 														onClick={(e) => {
 															return handleSelectHour(h, e);
@@ -667,12 +713,14 @@ const SelectorTime = ({
 									<div className={styles.timeColumn}>
 										<div className={styles.timeColLabel}>Min</div>
 										<div ref={minuteListRef} className={styles.timeScrollList}>
-											{minutesList.map((m) => {
+											{visibleMinutes.map((m) => {
+												const disabledMin = isTimeOutOfRange(currentHour24, m, minTime, maxTime);
 												const isSelected = Boolean(activeMoment) && currentMinute === m;
 												return (
 													<button
 														type="button"
 														key={m}
+														disabled={disabledMin}
 														data-selected={isSelected ? "true" : "false"}
 														onClick={(e) => {
 															return handleSelectMinute(m, e);
@@ -689,12 +737,14 @@ const SelectorTime = ({
 										<div className={styles.periodColumn}>
 											<div className={styles.timeColLabel}>AM/PM</div>
 											<div className={styles.periodButtons}>
-												{["AM", "PM"].map((period) => {
+												{visiblePeriods.map((period) => {
+													const disabledPeriod = isPeriodOutOfRange(period, minTime, maxTime);
 													const isSelected = Boolean(activeMoment) && currentPeriod === period;
 													return (
 														<button
 															type="button"
 															key={period}
+															disabled={disabledPeriod}
 															onClick={(e) => {
 																return handleSelectPeriod(period, e);
 															}}
@@ -770,10 +820,14 @@ SelectorTime.propTypes = {
 	modalOption: PropTypes.string,
 	rounded: PropTypes.bool,
 	fluid: PropTypes.bool,
+	size: PropTypes.oneOf(["small", "medium", "large"]),
 	hideClear: PropTypes.bool,
 	error: PropTypes.oneOfType([PropTypes.bool, PropTypes.string, PropTypes.object]),
 	minDate: PropTypes.oneOfType([PropTypes.string, PropTypes.object, PropTypes.instanceOf(Date)]),
 	maxDate: PropTypes.oneOfType([PropTypes.string, PropTypes.object, PropTypes.instanceOf(Date)]),
+	minTime: PropTypes.oneOfType([PropTypes.string, PropTypes.object, PropTypes.instanceOf(Date)]),
+	maxTime: PropTypes.oneOfType([PropTypes.string, PropTypes.object, PropTypes.instanceOf(Date)]),
+	hideDisabledOptions: PropTypes.bool,
 	minuteStep: PropTypes.number,
 	use12Hours: PropTypes.bool,
 	displayFormat: PropTypes.string,
