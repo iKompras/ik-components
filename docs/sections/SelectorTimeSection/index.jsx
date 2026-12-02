@@ -10,6 +10,7 @@ import styles from "./styles.module.css";
 const SelectorTimeSection = () => {
 	const [type, setType] = useState("datetime");
 	const [playgroundValue, setPlaygroundValue] = useState("");
+	const [size, setSize] = useState("medium");
 	const [use12Hours, setUse12Hours] = useState(false);
 	const [rounded, setRounded] = useState(false);
 	const [disabled, setDisabled] = useState(false);
@@ -18,6 +19,10 @@ const SelectorTimeSection = () => {
 	const [dateOnly, setDateOnly] = useState("2026-12-02");
 	const [timeOnly, setTimeOnly] = useState("14:30");
 	const [dateTimeVal, setDateTimeVal] = useState("2026-12-02T09:00");
+	const [startHour, setStartHour] = useState("12:30");
+	const [endHour, setEndHour] = useState("");
+	const [rangeUse12Hours, setRangeUse12Hours] = useState(true);
+	const [rangeHideDisabled, setRangeHideDisabled] = useState(true);
 
 	const handleTypeChange = (nextType) => {
 		setType(nextType);
@@ -46,6 +51,7 @@ const SelectorTimeSection = () => {
 								info="Haz clic en el campo para abrir el selector."
 								required
 								value={playgroundValue}
+								size={size}
 								use12Hours={use12Hours}
 								rounded={rounded}
 								disabled={disabled}
@@ -76,6 +82,25 @@ const SelectorTimeSection = () => {
 											}}
 											className={`${styles.optionBtn} ${type === item.id ? styles.optionBtnActive : ""}`}>
 											{item.label}
+										</button>
+									);
+								})}
+							</div>
+						</div>
+
+						<div className={styles.controlGroup}>
+							<span className={styles.controlLabel}>Tamaño (size)</span>
+							<div className={styles.btnGroup}>
+								{["small", "medium", "large"].map((s) => {
+									return (
+										<button
+											type="button"
+											key={s}
+											onClick={() => {
+												setSize(s);
+											}}
+											className={`${styles.optionBtn} ${size === s ? styles.optionBtnActive : ""}`}>
+											{s}
 										</button>
 									);
 								})}
@@ -189,6 +214,72 @@ const SelectorTimeSection = () => {
 							}}
 						/>
 						<div className={styles.valueBadge}>{dateTimeVal || "Sin selección"}</div>
+					</div>
+				</div>
+			</div>
+
+			<div className={styles.section}>
+				<h3 className={styles.title}>
+					<Icon name="exchange" /> Rango Validado (Desde / Hasta con minTime y maxTime)
+				</h3>
+
+				<div className={styles.btnGroup}>
+					<button
+						type="button"
+						onClick={() => {
+							setRangeUse12Hours((prev) => {
+								return !prev;
+							});
+						}}
+						className={`${styles.optionBtn} ${rangeUse12Hours ? styles.optionBtnActive : ""}`}>
+						{rangeUse12Hours ? "Formato 12h (AM/PM)" : "Formato 24h"}
+					</button>
+					<button
+						type="button"
+						onClick={() => {
+							setRangeHideDisabled((prev) => {
+								return !prev;
+							});
+						}}
+						className={`${styles.optionBtn} ${rangeHideDisabled ? styles.optionBtnActive : ""}`}>
+						{rangeHideDisabled ? "Ocultar horas inválidas" : "Deshabilitar horas inválidas"}
+					</button>
+				</div>
+
+				<div className={styles.casesGrid}>
+					<div className={styles.caseCard}>
+						<h4 className={styles.caseTitle}>Hora Desde</h4>
+						<SelectorTime
+							type="time"
+							label="Desde"
+							value={startHour}
+							use12Hours={rangeUse12Hours}
+							hideDisabledOptions={rangeHideDisabled}
+							maxTime={endHour || undefined}
+							onChange={(e, { value }) => {
+								setStartHour(value);
+								if (endHour && value && endHour < value) {
+									setEndHour(value);
+								}
+							}}
+						/>
+						<div className={styles.valueBadge}>startHour: {startHour || '""'}</div>
+					</div>
+
+					<div className={styles.caseCard}>
+						<h4 className={styles.caseTitle}>Hora Hasta (bloquea horas anteriores)</h4>
+						<SelectorTime
+							type="time"
+							label="Hasta"
+							value={endHour}
+							use12Hours={rangeUse12Hours}
+							hideDisabledOptions={rangeHideDisabled}
+							minTime={startHour || undefined}
+							onChange={(e, { value }) => {
+								setEndHour(value);
+							}}
+						/>
+						<div className={styles.valueBadge}>endHour: {endHour || '""'}</div>
 					</div>
 				</div>
 			</div>

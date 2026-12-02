@@ -200,3 +200,62 @@ export const to24Hour = (hour12, period) => {
 	}
 	return hour12 === 12 ? 12 : hour12 + 12;
 };
+
+export const parseTimeBound = (bound) => {
+	if (!bound) return null;
+	if (moment.isMoment(bound)) {
+		return bound.isValid() ? { hour: bound.hour(), minute: bound.minute(), totalMinutes: bound.hour() * 60 + bound.minute() } : null;
+	}
+	if (bound instanceof Date) {
+		const m = moment(bound);
+		return m.isValid() ? { hour: m.hour(), minute: m.minute(), totalMinutes: m.hour() * 60 + m.minute() } : null;
+	}
+	const str = String(bound).trim();
+	if (!str) return null;
+	const parsed = moment(
+		str,
+		["HH:mm", "H:mm", "HH:mm:ss", "hh:mm A", "h:mm A", "YYYY-MM-DDTHH:mm", "YYYY-MM-DD HH:mm", moment.ISO_8601],
+		false
+	);
+	if (!parsed.isValid()) return null;
+	return { hour: parsed.hour(), minute: parsed.minute(), totalMinutes: parsed.hour() * 60 + parsed.minute() };
+};
+
+export const isTimeOutOfRange = (hour24, minute, minTime, maxTime) => {
+	const minB = parseTimeBound(minTime);
+	const maxB = parseTimeBound(maxTime);
+	const total = hour24 * 60 + minute;
+	if (minB && total < minB.totalMinutes) return true;
+	if (maxB && total > maxB.totalMinutes) return true;
+	return false;
+};
+
+export const isHourOutOfRange = (hour24, minTime, maxTime) => {
+	const minB = parseTimeBound(minTime);
+	const maxB = parseTimeBound(maxTime);
+	if (minB && hour24 * 60 + 59 < minB.totalMinutes) return true;
+	if (maxB && hour24 * 60 > maxB.totalMinutes) return true;
+	return false;
+};
+
+export const isPeriodOutOfRange = (period, minTime, maxTime) => {
+	const minB = parseTimeBound(minTime);
+	const maxB = parseTimeBound(maxTime);
+	if (period === "AM" && minB && minB.totalMinutes >= 12 * 60) return true;
+	if (period === "PM" && maxB && maxB.totalMinutes < 12 * 60) return true;
+	return false;
+};
+
+export const clampTimeToBounds = (momentObj, minTime, maxTime) => {
+	if (!momentObj || !momentObj.isValid()) return momentObj;
+	const minB = parseTimeBound(minTime);
+	const maxB = parseTimeBound(maxTime);
+	const total = momentObj.hour() * 60 + momentObj.minute();
+	if (minB && total < minB.totalMinutes) {
+		return momentObj.clone().hour(minB.hour).minute(minB.minute).second(0);
+	}
+	if (maxB && total > maxB.totalMinutes) {
+		return momentObj.clone().hour(maxB.hour).minute(maxB.minute).second(0);
+	}
+	return momentObj;
+};

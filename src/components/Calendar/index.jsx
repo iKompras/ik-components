@@ -32,6 +32,7 @@ const Calendar = ({
 	error = false,
 	disabled = false,
 	fluid = false,
+	size = "medium",
 	showSummary = true,
 	showFooter = true,
 	className = "",
@@ -353,11 +354,13 @@ const Calendar = ({
 		);
 	};
 
+	const sizeClass = styles[`size_${size}`] || styles.size_medium;
+
 	return (
 		<div
 			className={`${styles.container} ${monthsCount === 2 ? styles.containerTwoMonths : ""} ${
 				fluid ? styles.fluid : ""
-			} ${className}`.trim()}
+			} ${sizeClass} ${className}`.trim()}
 			style={style}>
 			{renderLabel()}
 
@@ -433,6 +436,7 @@ Calendar.propTypes = {
 	error: PropTypes.oneOfType([PropTypes.bool, PropTypes.string, PropTypes.object]),
 	disabled: PropTypes.bool,
 	fluid: PropTypes.bool,
+	size: PropTypes.oneOf(["small", "medium", "large"]),
 	showSummary: PropTypes.bool,
 	showFooter: PropTypes.bool,
 	className: PropTypes.string,
