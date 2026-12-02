@@ -71,7 +71,7 @@ export const parseSelectorValue = (rawValue, pickerType, valueFormat) => {
 	return fallback.isValid() ? fallback : null;
 };
 
-export const parseTypedInput = (rawText, pickerType, use12Hours = false, valueFormat = "") => {
+export const parseTypedInput = (rawText, pickerType, use12Hours = false, valueFormat = "", allowPartialHour = false) => {
 	if (!rawText || typeof rawText !== "string") return null;
 	const str = rawText.trim();
 	if (!str) return null;
@@ -81,9 +81,32 @@ export const parseTypedInput = (rawText, pickerType, use12Hours = false, valueFo
 
 	if (pickerType === "time") {
 		if (use12Hours) {
-			formats.push("hh:mm A", "h:mm A", "hh:mm a", "h:mm a", "hh:mmA", "h:mmA", "HH:mm", "H:mm");
+			formats.push(
+				"hh:mm A",
+				"h:mm A",
+				"hh:mm a",
+				"h:mm a",
+				"hh:mmA",
+				"h:mmA",
+				"hh mm A",
+				"h mm A",
+				"hh mm a",
+				"h mm a",
+				"hh mmA",
+				"h mmA",
+				"HH:mm",
+				"H:mm",
+				"HH mm",
+				"H mm"
+			);
+			if (allowPartialHour) {
+				formats.push("hh A", "h A", "hh a", "h a", "hhA", "hA", "HH", "H");
+			}
 		} else {
-			formats.push("HH:mm", "H:mm", "HH:mm:ss", "hh:mm A", "h:mm A");
+			formats.push("HH:mm", "H:mm", "HH mm", "H mm", "HH:mm:ss", "hh:mm A", "h:mm A", "hh mm A", "h mm A");
+			if (allowPartialHour) {
+				formats.push("HH", "H");
+			}
 		}
 	} else if (pickerType === "datetime") {
 		if (use12Hours) {
@@ -114,6 +137,23 @@ export const parseTypedInput = (rawText, pickerType, use12Hours = false, valueFo
 
 	const parsed = moment(str, formats, true);
 	return parsed.isValid() ? parsed : null;
+};
+
+export const parsePartialHour = (rawText, use12Hours = false, defaultPeriod = "AM") => {
+	if (!rawText || typeof rawText !== "string") return null;
+	const match = rawText.trim().match(/^(\d{1,2})\s*:?\s*(am|pm)?$/i);
+	if (!match) return null;
+	const num = Number(match[1]);
+	const periodMatch = match[2] ? match[2].toUpperCase() : null;
+
+	if (use12Hours) {
+		if (num < 1 || num > 12) return null;
+		const period = periodMatch || defaultPeriod;
+		return { hour24: to24Hour(num, period), hour12: num, period };
+	}
+
+	if (num < 0 || num > 23) return null;
+	return { hour24: num, ...to12HourParts(num) };
 };
 
 export const formatSelectorValue = (momentObj, pickerType, valueFormat) => {
