@@ -10,6 +10,7 @@ import {
 	normalizePickerType,
 	parseSelectorValue,
 	parseTypedInput,
+	parsePartialHour,
 	formatSelectorValue,
 	formatDisplayText,
 	isDayDisabled,
@@ -98,6 +99,7 @@ const SelectorTime = ({
 	const [alignRight, setAlignRight] = useState(false);
 	const [flipTop, setFlipTop] = useState(false);
 	const [isEditingText, setIsEditingText] = useState(false);
+	const [previewHour24, setPreviewHour24] = useState(null);
 
 	const containerRef = useRef(null);
 	const inputRef = useRef(null);
@@ -225,6 +227,7 @@ const SelectorTime = ({
 		e.stopPropagation();
 		if (isBlocked) return;
 		setIsEditingText(false);
+		setPreviewHour24(null);
 		setInputText("");
 		emitChange(null, e);
 		if (onClear) {
@@ -241,6 +244,18 @@ const SelectorTime = ({
 		return true;
 	};
 
+	const scrollTimeSelectionIntoView = () => {
+		requestAnimationFrame(() => {
+			[hourListRef.current, minuteListRef.current].forEach((listEl) => {
+				if (!listEl) return;
+				const selectedEl = listEl.querySelector(`[data-selected="true"]`);
+				if (selectedEl) {
+					listEl.scrollTop = Math.max(0, selectedEl.offsetTop - listEl.clientHeight / 2 + selectedEl.clientHeight / 2);
+				}
+			});
+		});
+	};
+
 	const handleInputChange = (e) => {
 		if (isBlocked) return;
 		const nextText = e.target.value;
@@ -248,20 +263,39 @@ const SelectorTime = ({
 		setInputText(nextText);
 
 		if (!nextText.trim()) {
+			setPreviewHour24(null);
 			emitChange(null, e);
 			return;
 		}
 
 		const parsed = parseTypedInput(nextText, pickerType, use12Hours, valueFormat);
 		if (parsed && isValueAllowed(parsed)) {
+			setPreviewHour24(null);
 			setViewDate(parsed.clone());
 			setDraftMoment(parsed.clone());
 			emitChange(parsed, e);
+			scrollTimeSelectionIntoView();
+			return;
+		}
+
+		if (pickerType === "time") {
+			const defaultPeriod = to12HourParts(clampTimeToBounds(draftMoment, minTime, maxTime).hour()).period;
+			const partial = parsePartialHour(nextText, use12Hours, defaultPeriod);
+			if (partial && !isHourOutOfRange(partial.hour24, minTime, maxTime)) {
+				setPreviewHour24(partial.hour24);
+				setDraftMoment((prev) => {
+					return clampTimeToBounds(prev.clone().hour(partial.hour24), minTime, maxTime);
+				});
+				scrollTimeSelectionIntoView();
+			} else {
+				setPreviewHour24(null);
+			}
 		}
 	};
 
 	const handleInputBlur = (e) => {
 		setIsEditingText(false);
+		setPreviewHour24(null);
 		const trimmed = inputText.trim();
 		if (!trimmed) {
 			if (activeMoment) {
@@ -270,12 +304,13 @@ const SelectorTime = ({
 			setInputText("");
 			return;
 		}
-		const parsed = parseTypedInput(trimmed, pickerType, use12Hours, valueFormat);
-		if (parsed && isValueAllowed(parsed)) {
-			setViewDate(parsed.clone());
-			setDraftMoment(parsed.clone());
-			emitChange(parsed, e);
-			setInputText(formatDisplayText(parsed, pickerType, displayFormat, use12Hours));
+		const parsed = parseTypedInput(trimmed, pickerType, use12Hours, valueFormat, true);
+		const clamped = parsed && pickerType === "time" ? clampTimeToBounds(parsed, minTime, maxTime) : parsed;
+		if (clamped && isValueAllowed(clamped)) {
+			setViewDate(clamped.clone());
+			setDraftMoment(clamped.clone());
+			emitChange(clamped, e);
+			setInputText(formatDisplayText(clamped, pickerType, displayFormat, use12Hours));
 		} else {
 			setInputText(displayText);
 		}
@@ -429,10 +464,14 @@ const SelectorTime = ({
 		return getMinutesList(minuteStep);
 	}, [minuteStep]);
 
-	const currentTimeRef = activeMoment || clampTimeToBounds(draftMoment, minTime, maxTime);
+	const currentTimeRef =
+		previewHour24 !== null
+			? clampTimeToBounds(draftMoment.clone().hour(previewHour24), minTime, maxTime)
+			: activeMoment || clampTimeToBounds(draftMoment, minTime, maxTime);
 	const currentHour24 = currentTimeRef.hour();
 	const currentMinute = currentTimeRef.minute();
 	const { hour12: currentHour12, period: currentPeriod } = to12HourParts(currentHour24);
+	const hasHourSelection = Boolean(activeMoment) || previewHour24 !== null;
 
 	const visibleHours = useMemo(() => {
 		if (!hideDisabledOptions) return hoursList;
@@ -692,7 +731,7 @@ const SelectorTime = ({
 											{visibleHours.map((h) => {
 												const h24 = use12Hours ? to24Hour(h, currentPeriod) : h;
 												const disabledHour = isHourOutOfRange(h24, minTime, maxTime);
-												const isSelected = Boolean(activeMoment) && (use12Hours ? currentHour12 === h : currentHour24 === h);
+												const isSelected = hasHourSelection && (use12Hours ? currentHour12 === h : currentHour24 === h);
 												return (
 													<button
 														type="button"
