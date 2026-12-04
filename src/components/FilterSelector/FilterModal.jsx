@@ -271,6 +271,7 @@ const FilterModal = ({
 		<IkModal
 			size="large"
 			style={{ maxWidth: "920px" }}
+			contentStyle={{ padding: "1rem 1.25rem" }}
 			ignoreContent
 			closeInside
 			iconName={iconName}
@@ -406,53 +407,55 @@ const FilterModal = ({
 						</div>
 					</>
 				) : (
-					<IkTable
-						columns={tableColumns}
-						data={tableData}
-						totalRows={totalRows}
-						defaultParams={{ rows: pageSize, page: 1 }}
-						dataHandler={loadData}
-						loading={isLoading}
-						skeletonRows={pageSize}
-						scrollBody
-						scrollHeight="min(460px, calc(100vh - 310px))"
-						showAddButton={false}
-						hidePrintButtons
-						print={{ printable: false, visiblePDF: false, visibleExcel: false }}
-						searcher={{
-							searchable: true,
-							filterButton: false,
-							placeholder,
-						}}
-						checkAllData={checkAllData}
-						handlerMultiple={(selectedRows) => {
-							if (!multiple) return;
-							const nextVals = (selectedRows || []).map((r) => {
-								return r.value;
-							});
-							setDraftSelected((prev) => {
-								if (
-									prev.length === nextVals.length &&
-									prev.every((v, idx) => {
-										return v === nextVals[idx];
-									})
-								) {
-									return prev;
+					<div style={{ width: "100%" }}>
+						<IkTable
+							columns={tableColumns}
+							data={tableData}
+							totalRows={totalRows}
+							defaultParams={{ rows: pageSize, page: 1 }}
+							dataHandler={loadData}
+							loading={isLoading}
+							skeletonRows={pageSize}
+							scrollBody
+							scrollHeight="min(460px, calc(100vh - 310px))"
+							showAddButton={false}
+							hidePrintButtons
+							print={{ printable: false, visiblePDF: false, visibleExcel: false }}
+							searcher={{
+								searchable: true,
+								filterButton: false,
+								placeholder,
+							}}
+							checkAllData={checkAllData}
+							handlerMultiple={(selectedRows) => {
+								if (!multiple) return;
+								const nextVals = (selectedRows || []).map((r) => {
+									return r.value;
+								});
+								setDraftSelected((prev) => {
+									if (
+										prev.length === nextVals.length &&
+										prev.every((v, idx) => {
+											return v === nextVals[idx];
+										})
+									) {
+										return prev;
+									}
+									return nextVals;
+								});
+							}}
+							handlerTable={(action, row) => {
+								if (!row) return;
+								if (!multiple) {
+									if (action === "onClick") {
+										setDraftSelected([row.value]);
+									} else if (action === "Watch") {
+										handleConfirm([row.value]);
+									}
 								}
-								return nextVals;
-							});
-						}}
-						handlerTable={(action, row) => {
-							if (!row) return;
-							if (!multiple) {
-								if (action === "onClick") {
-									setDraftSelected([row.value]);
-								} else if (action === "Watch") {
-									handleConfirm([row.value]);
-								}
-							}
-						}}
-					/>
+							}}
+						/>
+					</div>
 				)}
 			</div>
 		</IkModal>

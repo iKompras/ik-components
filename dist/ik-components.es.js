@@ -27589,7 +27589,7 @@ fS.propTypes = {
   loading: i.bool,
   printColumnsSelector: i.bool
 };
-const pQ = "_tableDesktopOnly_5sdiw_1", hQ = "_cardsContainerMobile_5sdiw_21", mQ = "_tableScroll_5sdiw_85", gQ = "_tableScrollWrapper_5sdiw_97", vQ = "_tableScrollWrapperWithFooter_5sdiw_115", yQ = "_modernTable_5sdiw_125", bQ = "_tableWidthAuto_5sdiw_167", _Q = "_stickyFooterTable_5sdiw_177", aa = {
+const pQ = "_tableDesktopOnly_1r133_1", hQ = "_cardsContainerMobile_1r133_21", mQ = "_tableScroll_1r133_85", gQ = "_tableScrollWrapper_1r133_97", vQ = "_tableScrollWrapperWithFooter_1r133_115", yQ = "_modernTable_1r133_125", bQ = "_tableWidthAuto_1r133_167", _Q = "_stickyFooterTable_1r133_177", aa = {
   tableDesktopOnly: pQ,
   cardsContainerMobile: hQ,
   tableScroll: mQ,
@@ -29595,6 +29595,7 @@ const jte = ["rows", "page", "orderKey", "orderDir", "fields"], Ute = (e = "") =
     {
       size: "large",
       style: { maxWidth: "920px" },
+      contentStyle: { padding: "1rem 1.25rem" },
       ignoreContent: !0,
       closeInside: !0,
       iconName: r,
@@ -29684,7 +29685,7 @@ const jte = ["rows", "page", "orderKey", "orderDir", "fields"], Ute = (e = "") =
             " Cargando más..."
           ] })
         ] }) })
-      ] }) : /* @__PURE__ */ y(
+      ] }) : /* @__PURE__ */ y("div", { style: { width: "100%" }, children: /* @__PURE__ */ y(
         pS,
         {
           columns: de,
@@ -29714,7 +29715,7 @@ const jte = ["rows", "page", "orderKey", "orderDir", "fields"], Ute = (e = "") =
             ye && (d || (ie === "onClick" ? w([ye.value]) : ie === "Watch" && Te([ye.value])));
           }
         }
-      ) })
+      ) }) })
     }
   );
 };
