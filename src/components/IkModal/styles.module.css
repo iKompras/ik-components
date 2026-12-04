@@ -94,6 +94,11 @@
 	flex-direction: column !important;
 }
 
+:global(.ui.scrolling.dimmable > .dimmer) {
+	justify-content: center !important;
+	justify-content: safe center !important;
+}
+
 .modalHeader {
 	display: flex !important;
 	justify-content: space-between !important;
