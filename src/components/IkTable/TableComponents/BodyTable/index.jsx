@@ -22,6 +22,7 @@ import {
 import styles from "./styles.module.css";
 import CardTable from "../CardTable";
 import ImageViewer from "../../components/ImageViewer";
+import CopyableCell from "./CopyableCell";
 
 const BodyTable = ({
 	isPDF,
@@ -525,6 +526,10 @@ const BodyTable = ({
 					render = null,
 					valueGetter = null,
 					boolLabels = null,
+					copyable = false,
+					copyLabel = "Copiar",
+					onCopy = null,
+					maxLength = null,
 				},
 				index
 			) => {
@@ -655,6 +660,29 @@ const BodyTable = ({
 					return subColumnsData;
 				}
 
+				const isCopyable = !isPDF && !sum && (Boolean(copyable) || format === "copy" || format === "link");
+				const formattedCell = formatData({
+					value,
+					format,
+					endDate,
+					stringLength,
+					key,
+					sum,
+					translate,
+					colorLabel,
+					boolLabels,
+					rowData,
+					textColor,
+					stopDateHandler,
+				});
+				const displayCell =
+					!isPDF &&
+					maxLength > 0 &&
+					(typeof formattedCell === "string" || typeof formattedCell === "number") &&
+					String(formattedCell).length > maxLength
+						? `${String(formattedCell).slice(0, maxLength)}...`
+						: formattedCell;
+
 				return (
 					<Table.Cell
 						key={index}
@@ -664,21 +692,21 @@ const BodyTable = ({
 						style={{ color: textColor, ...rowStyle }}
 						onClick={() => {
 							return handlerClick(rowData);
-						}}>
-						{formatData({
-							value,
-							format,
-							endDate,
-							stringLength,
-							key,
-							sum,
-							translate,
-							colorLabel,
-							boolLabels,
-							rowData,
-							textColor,
-							stopDateHandler,
-						})}
+						}}
+						onDoubleClick={
+							isCopyable
+								? (e) => {
+										e.stopPropagation();
+								  }
+								: undefined
+						}>
+						{isCopyable ? (
+							<CopyableCell value={value} copyLabel={copyLabel} onCopy={onCopy}>
+								{displayCell}
+							</CopyableCell>
+						) : (
+							displayCell
+						)}
 					</Table.Cell>
 				);
 			}

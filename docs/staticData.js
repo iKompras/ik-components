@@ -23,17 +23,58 @@ export const IK_TABLE_COLUMNS = [
 	{ key: "id", label: "ID", order: true },
 	{ key: "name", label: "Usuario", order: true },
 	{ key: "email", label: "Correo Electrónico", order: true },
+	{ key: "link", label: "Link", format: "link", maxLength: 32, order: true },
 	{ key: "role", label: "Rol", order: true },
 	{ key: "status", label: "Estado", format: "label", order: true },
 	{ key: "verified", label: "Verificado", format: "boolean", boolLabels: { true: "Sí", false: "No" }, order: true },
 ];
 
 export const IK_TABLE_SAMPLE_DATA = [
-	{ id: 1, name: "Jeremy Reyes", email: "jeremy@ikompras.com", role: "Super Admin", status: "Activo", verified: true },
-	{ id: 2, name: "Ana Torres", email: "ana.torres@ikompras.com", role: "Supervisor", status: "Activo", verified: true },
-	{ id: 3, name: "Carlos López", email: "carlos.l@ikompras.com", role: "Agente de Soporte", status: "Inactivo", verified: false },
-	{ id: 4, name: "María Gómez", email: "maria.g@ikompras.com", role: "Ventas", status: "Activo", verified: true },
-	{ id: 5, name: "Pedro Soto", email: "pedro.s@ikompras.com", role: "Desarrollador", status: "Activo", verified: false },
+	{
+		id: 1,
+		name: "Jeremy Reyes",
+		email: "jeremy@ikompras.com",
+		link: "https://ejemplo.com/link-de-prueba-1",
+		role: "Super Admin",
+		status: "Activo",
+		verified: true,
+	},
+	{
+		id: 2,
+		name: "Ana Torres",
+		email: "ana.torres@ikompras.com",
+		link: "https://ejemplo.com/link-de-prueba-2",
+		role: "Supervisor",
+		status: "Activo",
+		verified: true,
+	},
+	{
+		id: 3,
+		name: "Carlos López",
+		email: "carlos.l@ikompras.com",
+		link: "https://ejemplo.com/link-de-prueba-3",
+		role: "Agente de Soporte",
+		status: "Inactivo",
+		verified: false,
+	},
+	{
+		id: 4,
+		name: "María Gómez",
+		email: "maria.g@ikompras.com",
+		link: "https://ejemplo.com/link-de-prueba-4",
+		role: "Ventas",
+		status: "Activo",
+		verified: true,
+	},
+	{
+		id: 5,
+		name: "Pedro Soto",
+		email: "pedro.s@ikompras.com",
+		link: "https://ejemplo.com/link-de-prueba-5",
+		role: "Desarrollador",
+		status: "Activo",
+		verified: false,
+	},
 ];
 
 export const SIDEBAR_SAMPLE_MENU = [
@@ -1051,6 +1092,7 @@ const columns = [
   { key: "id", label: "ID", order: true },
   { key: "name", label: "Nombre", order: true },
   { key: "email", label: "Correo", order: true },
+  { key: "link", label: "Link", format: "link", maxLength: 32, order: true },
   { key: "role", label: "Rol", order: true },
   { key: "status", label: "Estado", format: "label", order: true },
 ];

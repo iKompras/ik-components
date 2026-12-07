@@ -71,6 +71,16 @@ const Input = forwardRef((props, ref) => {
 	const [inputType, setInputType] = useState(isPasswordType ? "password" : type === "link" ? "text" : type);
 	const [passwordIcon, setPasswordIcon] = useState("eye slash");
 	const [copied, setCopied] = useState(false);
+	const [suppressCopyTooltip, setSuppressCopyTooltip] = useState(false);
+	const copyTimeoutRef = useRef(null);
+
+	useEffect(() => {
+		return () => {
+			if (copyTimeoutRef.current) {
+				clearTimeout(copyTimeoutRef.current);
+			}
+		};
+	}, []);
 
 	useEffect(() => {
 		// Aplicar background gris cuando esté bloqueado (disabled / watch / readOnly)
@@ -218,12 +228,16 @@ const Input = forwardRef((props, ref) => {
 			document.body.removeChild(textarea);
 		}
 		setCopied(true);
+		setSuppressCopyTooltip(true);
 		if (onCopy) {
 			onCopy(textToCopy, e);
 		}
-		setTimeout(() => {
+		if (copyTimeoutRef.current) {
+			clearTimeout(copyTimeoutRef.current);
+		}
+		copyTimeoutRef.current = setTimeout(() => {
 			setCopied(false);
-		}, 2000);
+		}, 1600);
 	};
 
 	const handleGeneratePin = async (e) => {
@@ -479,22 +493,23 @@ const Input = forwardRef((props, ref) => {
 
 			{/* BOTÓN COPIAR PARA LINK */}
 			{isLinkType && (
-				<Popup
-					size="mini"
-					inverted
-					position="top center"
-					open={copied ? true : undefined}
-					content={copied ? "¡Copiado!" : copyLabel || "Copiar"}
-					trigger={
-						<Button
-							className={`${getButtonStyle(true)} ${styles.actionIconOnly} ${copied ? styles.copiedButton : ""}`}
-							onClick={handleCopy}
-							tabIndex={-1}
-							aria-label={copied ? "¡Copiado!" : copyLabel || "Copiar"}>
-							<Icon name={copied ? "check" : "copy"} />
-						</Button>
-					}
-				/>
+				<Button
+					className={`${getButtonStyle(true)} ${styles.actionIconOnly} ${styles.copyButton} ${copied ? styles.copiedButton : ""}`}
+					onClick={handleCopy}
+					onMouseLeave={() => {
+						setSuppressCopyTooltip(false);
+					}}
+					tabIndex={-1}
+					aria-label={copied ? "¡Copiado!" : copyLabel || "Copiar"}>
+					<Icon name={copied ? "check" : "copy"} />
+					<span
+						role="tooltip"
+						className={`${styles.copyTooltip} ${copied ? styles.copyTooltipCopied : ""} ${
+							!copied && suppressCopyTooltip ? styles.copyTooltipSuppressed : ""
+						}`}>
+						{copied ? "¡Copiado!" : copyLabel || "Copiar"}
+					</span>
+				</Button>
 			)}
 		</Form.Input>
 	);
