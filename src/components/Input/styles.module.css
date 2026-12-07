@@ -215,6 +215,58 @@
 	color: #16a34a !important;
 }
 
+.copyButton {
+	position: relative !important;
+	overflow: visible !important;
+}
+
+.copyTooltip {
+	position: absolute;
+	bottom: calc(100% + 7px);
+	left: 50%;
+	transform: translateX(-50%) translateY(3px);
+	padding: 0.28rem 0.55rem;
+	border-radius: 6px;
+	background-color: #0f172a;
+	color: #ffffff;
+	font-size: 0.72rem;
+	font-weight: 500;
+	line-height: 1.2;
+	white-space: nowrap;
+	pointer-events: none;
+	opacity: 0;
+	box-shadow: 0 4px 10px rgba(15, 23, 42, 0.16);
+	transition: opacity 0.15s ease, transform 0.15s ease, background-color 0.15s ease;
+	z-index: 30;
+}
+
+.copyTooltip::after {
+	content: "";
+	position: absolute;
+	top: 100%;
+	left: 50%;
+	transform: translateX(-50%);
+	border-width: 4px;
+	border-style: solid;
+	border-color: #0f172a transparent transparent transparent;
+	transition: border-color 0.15s ease;
+}
+
+.copyButton:hover .copyTooltip:not(.copyTooltipSuppressed),
+.copyButton:focus-visible .copyTooltip:not(.copyTooltipSuppressed),
+.copyTooltipCopied {
+	opacity: 1;
+	transform: translateX(-50%) translateY(0);
+}
+
+.copyTooltipCopied {
+	background-color: #15803d;
+}
+
+.copyTooltipCopied::after {
+	border-color: #15803d transparent transparent transparent;
+}
+
 /* ==========================================================================
    Inline Label (Prefix attached badge, e.g. "Min", "USD", etc.)
    ========================================================================== */
