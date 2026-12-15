@@ -239,10 +239,7 @@
 }
 
 .copyTooltip {
-	position: absolute;
-	bottom: calc(100% + 7px);
-	left: 50%;
-	transform: translateX(-50%) translateY(3px);
+	position: fixed;
 	padding: 0.28rem 0.55rem;
 	border-radius: 6px;
 	background-color: #0f172a;
@@ -252,35 +249,71 @@
 	line-height: 1.2;
 	white-space: nowrap;
 	pointer-events: none;
-	opacity: 0;
 	box-shadow: 0 4px 10px rgba(15, 23, 42, 0.16);
-	transition: opacity 0.15s ease, transform 0.15s ease, background-color 0.15s ease;
-	z-index: 30;
+	transition: background-color 0.15s ease;
+	z-index: 9999;
+}
+
+.copyTooltipTop {
+	transform: translate(-50%, -100%);
+	animation: copyTooltipFadeTop 0.15s ease forwards;
+}
+
+.copyTooltipBottom {
+	transform: translate(-50%, 0);
+	animation: copyTooltipFadeBottom 0.15s ease forwards;
 }
 
 .copyTooltip::after {
 	content: "";
 	position: absolute;
-	top: 100%;
 	left: 50%;
 	transform: translateX(-50%);
 	border-width: 4px;
 	border-style: solid;
-	border-color: #0f172a transparent transparent transparent;
 	transition: border-color 0.15s ease;
 }
 
-.copyCellBtn:hover .copyTooltip:not(.copyTooltipSuppressed),
-.copyCellBtn:focus-visible .copyTooltip:not(.copyTooltipSuppressed),
-.copyTooltipCopied {
-	opacity: 1;
-	transform: translateX(-50%) translateY(0);
+.copyTooltipTop::after {
+	top: 100%;
+	border-color: #0f172a transparent transparent transparent;
+}
+
+.copyTooltipBottom::after {
+	bottom: 100%;
+	border-color: transparent transparent #0f172a transparent;
 }
 
 .copyTooltipCopied {
 	background-color: #15803d;
 }
 
-.copyTooltipCopied::after {
+.copyTooltipTop.copyTooltipCopied::after {
 	border-color: #15803d transparent transparent transparent;
+}
+
+.copyTooltipBottom.copyTooltipCopied::after {
+	border-color: transparent transparent #15803d transparent;
+}
+
+@keyframes copyTooltipFadeTop {
+	from {
+		opacity: 0;
+		transform: translate(-50%, calc(-100% + 3px));
+	}
+	to {
+		opacity: 1;
+		transform: translate(-50%, -100%);
+	}
+}
+
+@keyframes copyTooltipFadeBottom {
+	from {
+		opacity: 0;
+		transform: translate(-50%, -3px);
+	}
+	to {
+		opacity: 1;
+		transform: translate(-50%, 0);
+	}
 }
