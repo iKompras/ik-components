@@ -142,14 +142,15 @@ const AdvancedFilter = ({
 
 				return (
 					<div key={validKey} className={styles.fieldCard}>
+						<label className={styles.fieldLabel}>{label}</label>
 						<Dropdown
-							label={label}
 							placeholder="Seleccionar..."
 							options={boolOptions}
 							value={currentVal === "" || currentVal === undefined ? null : currentVal}
 							search={false}
 							clearable
 							fluid
+							size="large"
 							onChange={(e, { value }) => {
 								handleInput(value === null || value === undefined ? "" : value, validKey);
 							}}
