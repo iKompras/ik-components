@@ -13130,7 +13130,7 @@ Vd.exports;
       ["partial", O],
       ["partialRight", C],
       ["rearg", I]
-    ], ie = "[object Arguments]", ye = "[object Array]", Ce = "[object AsyncFunction]", F = "[object Boolean]", U = "[object Date]", H = "[object DOMException]", B = "[object Error]", se = "[object Function]", ve = "[object GeneratorFunction]", ce = "[object Map]", V = "[object Number]", X = "[object Null]", te = "[object Object]", j = "[object Promise]", J = "[object Proxy]", G = "[object RegExp]", pe = "[object Set]", be = "[object String]", Ae = "[object Symbol]", Be = "[object Undefined]", $e = "[object WeakMap]", tt = "[object WeakSet]", st = "[object ArrayBuffer]", et = "[object DataView]", Ke = "[object Float32Array]", Re = "[object Float64Array]", qe = "[object Int8Array]", nt = "[object Int16Array]", xe = "[object Int32Array]", Me = "[object Uint8Array]", we = "[object Uint8ClampedArray]", Ze = "[object Uint16Array]", Ue = "[object Uint32Array]", Ct = /\b__p \+= '';/g, Xe = /\b(__p \+=) '' \+/g, Nt = /(__e\(.*?\)|\b__t\)) \+\n'';/g, ot = /&(?:amp|lt|gt|quot|#39);/g, Ot = /[&<>"']/g, Q = RegExp(ot.source), Fe = RegExp(Ot.source), ht = /<%-([\s\S]+?)%>/g, at = /<%([\s\S]+?)%>/g, mt = /<%=([\s\S]+?)%>/g, pn = /\.|\[(?:[^[\]]*|(["'])(?:(?!\1)[^\\]|\\.)*?\1)\]/, er = /^\w*$/, qr = /[^.[\]]+|\[(?:(-?\d+(?:\.\d+)?)|(["'])((?:(?!\2)[^\\]|\\.)*?)\2)\]|(?=(?:\.|\[\])(?:\.|\[\]|$))/g, Xo = /[\\^$.*+?()[\]{}|]/g, Si = RegExp(Xo.source), ps = /^\s+/, Ev = /\s/, jf = /\{(?:\n\/\* \[wrapped with .+\] \*\/)?\n?/, Uf = /\{\n\/\* \[wrapped with (.+)\] \*/, Vf = /,? & /, hs = /[^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f]+/g, pu = /[()=,{}\[\]\/\s]/, Tl = /\\(\\)?/g, Ol = /\$\{([^\\}]*(?:\\.[^\\}]*)*)\}/g, kl = /\w*$/, Ti = /^[-+]0x[0-9a-f]+$/i, qf = /^0b[01]+$/i, Gf = /^\[object .+?Constructor\]$/, ms = /^0o[0-7]+$/i, Kf = /^(?:0|[1-9]\d*)$/, Zf = /[\xc0-\xd6\xd8-\xf6\xf8-\xff\u0100-\u017f]/g, gs = /($^)/, Xf = /['\n\r\u2028\u2029\\]/g, Oi = "\\ud800-\\udfff", hu = "\\u0300-\\u036f", Qf = "\\ufe20-\\ufe2f", Pe = "\\u20d0-\\u20ff", ut = hu + Qf + Pe, vt = "\\u2700-\\u27bf", At = "a-z\\xdf-\\xf6\\xf8-\\xff", tr = "\\xac\\xb1\\xd7\\xf7", Ar = "\\x00-\\x2f\\x3a-\\x40\\x5b-\\x60\\x7b-\\xbf", mu = "\\u2000-\\u206f", gu = " \\t\\x0b\\f\\xa0\\ufeff\\n\\r\\u2028\\u2029\\u1680\\u180e\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200a\\u202f\\u205f\\u3000", vu = "A-Z\\xc0-\\xd6\\xd8-\\xde", Pl = "\\ufe0e\\ufe0f", Nl = tr + Ar + mu + gu, Jf = "['’]", SS = "[" + Oi + "]", Sv = "[" + Nl + "]", yu = "[" + ut + "]", Tv = "\\d+", TS = "[" + vt + "]", Ov = "[" + At + "]", kv = "[^" + Oi + Nl + Tv + vt + At + vu + "]", ep = "\\ud83c[\\udffb-\\udfff]", OS = "(?:" + yu + "|" + ep + ")", Pv = "[^" + Oi + "]", tp = "(?:\\ud83c[\\udde6-\\uddff]){2}", np = "[\\ud800-\\udbff][\\udc00-\\udfff]", vs = "[" + vu + "]", Nv = "\\u200d", Iv = "(?:" + Ov + "|" + kv + ")", kS = "(?:" + vs + "|" + kv + ")", Av = "(?:" + Jf + "(?:d|ll|m|re|s|t|ve))?", Mv = "(?:" + Jf + "(?:D|LL|M|RE|S|T|VE))?", Rv = OS + "?", Dv = "[" + Pl + "]?", PS = "(?:" + Nv + "(?:" + [Pv, tp, np].join("|") + ")" + Dv + Rv + ")*", NS = "\\d*(?:1st|2nd|3rd|(?![123])\\dth)(?=\\b|[A-Z_])", IS = "\\d*(?:1ST|2ND|3RD|(?![123])\\dTH)(?=\\b|[a-z_])", Lv = Dv + Rv + PS, AS = "(?:" + [TS, tp, np].join("|") + ")" + Lv, MS = "(?:" + [Pv + yu + "?", yu, tp, np, SS].join("|") + ")", RS = RegExp(Jf, "g"), DS = RegExp(yu, "g"), rp = RegExp(ep + "(?=" + ep + ")|" + MS + Lv, "g"), LS = RegExp([
+    ], ie = "[object Arguments]", ye = "[object Array]", Ce = "[object AsyncFunction]", F = "[object Boolean]", U = "[object Date]", H = "[object DOMException]", B = "[object Error]", se = "[object Function]", ve = "[object GeneratorFunction]", ce = "[object Map]", V = "[object Number]", X = "[object Null]", te = "[object Object]", j = "[object Promise]", J = "[object Proxy]", G = "[object RegExp]", pe = "[object Set]", be = "[object String]", Ae = "[object Symbol]", Be = "[object Undefined]", $e = "[object WeakMap]", tt = "[object WeakSet]", st = "[object ArrayBuffer]", et = "[object DataView]", Ke = "[object Float32Array]", Me = "[object Float64Array]", qe = "[object Int8Array]", nt = "[object Int16Array]", xe = "[object Int32Array]", Re = "[object Uint8Array]", we = "[object Uint8ClampedArray]", Ze = "[object Uint16Array]", Ue = "[object Uint32Array]", Ct = /\b__p \+= '';/g, Xe = /\b(__p \+=) '' \+/g, Nt = /(__e\(.*?\)|\b__t\)) \+\n'';/g, ot = /&(?:amp|lt|gt|quot|#39);/g, Ot = /[&<>"']/g, Q = RegExp(ot.source), Fe = RegExp(Ot.source), ht = /<%-([\s\S]+?)%>/g, at = /<%([\s\S]+?)%>/g, mt = /<%=([\s\S]+?)%>/g, pn = /\.|\[(?:[^[\]]*|(["'])(?:(?!\1)[^\\]|\\.)*?\1)\]/, er = /^\w*$/, qr = /[^.[\]]+|\[(?:(-?\d+(?:\.\d+)?)|(["'])((?:(?!\2)[^\\]|\\.)*?)\2)\]|(?=(?:\.|\[\])(?:\.|\[\]|$))/g, Xo = /[\\^$.*+?()[\]{}|]/g, Si = RegExp(Xo.source), ps = /^\s+/, Ev = /\s/, jf = /\{(?:\n\/\* \[wrapped with .+\] \*\/)?\n?/, Uf = /\{\n\/\* \[wrapped with (.+)\] \*/, Vf = /,? & /, hs = /[^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f]+/g, pu = /[()=,{}\[\]\/\s]/, Tl = /\\(\\)?/g, Ol = /\$\{([^\\}]*(?:\\.[^\\}]*)*)\}/g, kl = /\w*$/, Ti = /^[-+]0x[0-9a-f]+$/i, qf = /^0b[01]+$/i, Gf = /^\[object .+?Constructor\]$/, ms = /^0o[0-7]+$/i, Kf = /^(?:0|[1-9]\d*)$/, Zf = /[\xc0-\xd6\xd8-\xf6\xf8-\xff\u0100-\u017f]/g, gs = /($^)/, Xf = /['\n\r\u2028\u2029\\]/g, Oi = "\\ud800-\\udfff", hu = "\\u0300-\\u036f", Qf = "\\ufe20-\\ufe2f", Pe = "\\u20d0-\\u20ff", ut = hu + Qf + Pe, vt = "\\u2700-\\u27bf", At = "a-z\\xdf-\\xf6\\xf8-\\xff", tr = "\\xac\\xb1\\xd7\\xf7", Ar = "\\x00-\\x2f\\x3a-\\x40\\x5b-\\x60\\x7b-\\xbf", mu = "\\u2000-\\u206f", gu = " \\t\\x0b\\f\\xa0\\ufeff\\n\\r\\u2028\\u2029\\u1680\\u180e\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200a\\u202f\\u205f\\u3000", vu = "A-Z\\xc0-\\xd6\\xd8-\\xde", Pl = "\\ufe0e\\ufe0f", Nl = tr + Ar + mu + gu, Jf = "['’]", SS = "[" + Oi + "]", Sv = "[" + Nl + "]", yu = "[" + ut + "]", Tv = "\\d+", TS = "[" + vt + "]", Ov = "[" + At + "]", kv = "[^" + Oi + Nl + Tv + vt + At + vu + "]", ep = "\\ud83c[\\udffb-\\udfff]", OS = "(?:" + yu + "|" + ep + ")", Pv = "[^" + Oi + "]", tp = "(?:\\ud83c[\\udde6-\\uddff]){2}", np = "[\\ud800-\\udbff][\\udc00-\\udfff]", vs = "[" + vu + "]", Nv = "\\u200d", Iv = "(?:" + Ov + "|" + kv + ")", kS = "(?:" + vs + "|" + kv + ")", Av = "(?:" + Jf + "(?:d|ll|m|re|s|t|ve))?", Mv = "(?:" + Jf + "(?:D|LL|M|RE|S|T|VE))?", Rv = OS + "?", Dv = "[" + Pl + "]?", PS = "(?:" + Nv + "(?:" + [Pv, tp, np].join("|") + ")" + Dv + Rv + ")*", NS = "\\d*(?:1st|2nd|3rd|(?![123])\\dth)(?=\\b|[A-Z_])", IS = "\\d*(?:1ST|2ND|3RD|(?![123])\\dTH)(?=\\b|[a-z_])", Lv = Dv + Rv + PS, AS = "(?:" + [TS, tp, np].join("|") + ")" + Lv, MS = "(?:" + [Pv + yu + "?", yu, tp, np, SS].join("|") + ")", RS = RegExp(Jf, "g"), DS = RegExp(yu, "g"), rp = RegExp(ep + "(?=" + ep + ")|" + MS + Lv, "g"), LS = RegExp([
       vs + "?" + Ov + "+" + Av + "(?=" + [Sv, vs, "$"].join("|") + ")",
       kS + "+" + Mv + "(?=" + [Sv, vs + Iv, "$"].join("|") + ")",
       vs + "?" + Iv + "+" + Av,
@@ -13171,9 +13171,9 @@ Vd.exports;
       "parseInt",
       "setTimeout"
     ], HS = -1, _n = {};
-    _n[Ke] = _n[Re] = _n[qe] = _n[nt] = _n[xe] = _n[Me] = _n[we] = _n[Ze] = _n[Ue] = !0, _n[ie] = _n[ye] = _n[st] = _n[F] = _n[et] = _n[U] = _n[B] = _n[se] = _n[ce] = _n[V] = _n[te] = _n[G] = _n[pe] = _n[be] = _n[$e] = !1;
+    _n[Ke] = _n[Me] = _n[qe] = _n[nt] = _n[xe] = _n[Re] = _n[we] = _n[Ze] = _n[Ue] = !0, _n[ie] = _n[ye] = _n[st] = _n[F] = _n[et] = _n[U] = _n[B] = _n[se] = _n[ce] = _n[V] = _n[te] = _n[G] = _n[pe] = _n[be] = _n[$e] = !1;
     var vn = {};
-    vn[ie] = vn[ye] = vn[st] = vn[et] = vn[F] = vn[U] = vn[Ke] = vn[Re] = vn[qe] = vn[nt] = vn[xe] = vn[ce] = vn[V] = vn[te] = vn[G] = vn[pe] = vn[be] = vn[Ae] = vn[Me] = vn[we] = vn[Ze] = vn[Ue] = !0, vn[B] = vn[se] = vn[$e] = !1;
+    vn[ie] = vn[ye] = vn[st] = vn[et] = vn[F] = vn[U] = vn[Ke] = vn[Me] = vn[qe] = vn[nt] = vn[xe] = vn[ce] = vn[V] = vn[te] = vn[G] = vn[pe] = vn[be] = vn[Ae] = vn[Re] = vn[we] = vn[Ze] = vn[Ue] = !0, vn[B] = vn[se] = vn[$e] = !1;
     var WS = {
       // Latin-1 Supplement block.
       À: "A",
@@ -15167,11 +15167,11 @@ Vd.exports;
           case et:
             return BO(a, p);
           case Ke:
-          case Re:
+          case Me:
           case qe:
           case nt:
           case xe:
-          case Me:
+          case Re:
           case we:
           case Ze:
           case Ue:
@@ -17459,7 +17459,7 @@ const nz = () => null, rz = {
           return ht < 0 ? pe.length - 1 : ht;
         });
       } else Q.key === "Enter" ? (Q.preventDefault(), ve ? te >= 0 && te < pe.length && $e(Q, pe[te]) : be(Q)) : Q.key === "Escape" && (Q.preventDefault(), Ae(Q));
-  }, Ke = Ce ? se.length > 0 : B != null && B !== "" || !!V, Re = w && Ke && !N, qe = Ce ? null : S.find((Q) => String(Q.value) === String(B)), nt = () => {
+  }, Ke = Ce ? se.length > 0 : B != null && B !== "" || !!V, Me = w && Ke && !N, qe = Ce ? null : S.find((Q) => String(Q.value) === String(B)), nt = () => {
     if (!n)
       return null;
     if (me.isValidElement(n))
@@ -17482,11 +17482,11 @@ const nz = () => null, rz = {
   }, xe = () => h ? /* @__PURE__ */ W("div", { className: pt.errorMessage, children: [
     /* @__PURE__ */ v(ke, { name: "exclamation circle" }),
     /* @__PURE__ */ v("span", { children: h })
-  ] }) : null, Me = pt[`size_${k}`] || pt.size_medium, we = !!(f || h), Ze = [
+  ] }) : null, Re = pt[`size_${k}`] || pt.size_medium, we = !!(f || h), Ze = [
     pt.container,
     E ? pt.fluid : "",
     x ? pt.rounded : "",
-    Me,
+    Re,
     N ? pt.disabled : "",
     we ? pt.error : "",
     Y
@@ -17580,7 +17580,7 @@ const nz = () => null, rz = {
             ] }),
             /* @__PURE__ */ W("div", { className: pt.actionIconsGroup, children: [
               D && /* @__PURE__ */ v(ke, { name: "spinner", className: pt.spinnerIcon }),
-              Re && !D && /* @__PURE__ */ v("button", { type: "button", className: pt.clearButton, onClick: st, title: "Limpiar selección", "aria-label": "Limpiar", children: /* @__PURE__ */ v(ke, { name: "close" }) }),
+              Me && !D && /* @__PURE__ */ v("button", { type: "button", className: pt.clearButton, onClick: st, title: "Limpiar selección", "aria-label": "Limpiar", children: /* @__PURE__ */ v(ke, { name: "close" }) }),
               /* @__PURE__ */ v(ke, { name: "dropdown", className: `${pt.chevronIcon} ${ve ? pt.chevronIconOpen : ""}` })
             ] })
           ]
@@ -17871,8 +17871,8 @@ const Sx = [
 }) => {
   const re = r !== void 0 || e !== void 0, le = r !== void 0 ? r : e, [K, Ne] = He(() => Hi(le !== void 0 ? le : o, "#00B5AD")), fe = Hi(re ? le : K, "#00B5AD"), [ge, Z] = He(() => tc(fe));
   Lt(() => {
-    const Re = dd(ge.h, ge.s, ge.v);
-    fe.toUpperCase() !== Re.toUpperCase() && Z(tc(fe));
+    const Me = dd(ge.h, ge.s, ge.v);
+    fe.toUpperCase() !== Me.toUpperCase() && Z(tc(fe));
   }, [fe]);
   const [oe, de] = He(!1), [Ee, Te] = He(() => fe.replace("#", ""));
   Lt(() => {
@@ -17882,79 +17882,79 @@ const Sx = [
     var Xe, Nt;
     if (!ye.current || typeof window > "u")
       return;
-    const Re = ye.current.getBoundingClientRect(), qe = ((Xe = Ce.current) == null ? void 0 : Xe.offsetHeight) || 290, nt = ((Nt = Ce.current) == null ? void 0 : Nt.offsetWidth) || 240, xe = window.innerHeight - Re.bottom - 12, Me = Re.top - 12;
+    const Me = ye.current.getBoundingClientRect(), qe = ((Xe = Ce.current) == null ? void 0 : Xe.offsetHeight) || 290, nt = ((Nt = Ce.current) == null ? void 0 : Nt.offsetWidth) || 240, xe = window.innerHeight - Me.bottom - 12, Re = Me.top - 12;
     let we = !1;
-    P === "top" ? we = !(Me < qe && xe > Me) : we = xe < qe && Me > xe, ve(we);
-    const Ze = window.innerWidth - Re.left - 12, Ue = Re.right - 12, Ct = Ze < nt && (Ue >= nt || Ue > Ze);
+    P === "top" ? we = !(Re < qe && xe > Re) : we = xe < qe && Re > xe, ve(we);
+    const Ze = window.innerWidth - Me.left - 12, Ue = Me.right - 12, Ct = Ze < nt && (Ue >= nt || Ue > Ze);
     B(Ct);
   }, [P]);
   Lt(() => {
     if (!oe) return;
     ce();
-    const Re = requestAnimationFrame(() => {
+    const Me = requestAnimationFrame(() => {
       ce();
     });
     return window.addEventListener("resize", ce), window.addEventListener("scroll", ce, !0), () => {
-      cancelAnimationFrame(Re), window.removeEventListener("resize", ce), window.removeEventListener("scroll", ce, !0);
+      cancelAnimationFrame(Me), window.removeEventListener("resize", ce), window.removeEventListener("scroll", ce, !0);
     };
   }, [oe, ce]);
   const V = Lo(
-    (Re) => {
-      const qe = Hi(Re);
+    (Me) => {
+      const qe = Hi(Me);
       re || Ne(qe), t && t(qe), s && s(qe);
     },
     [re, t, s]
   );
   Lt(() => {
     if (!oe || !n) return;
-    const Re = (nt) => {
+    const Me = (nt) => {
       ye.current && !ye.current.contains(nt.target) && de(!1);
     }, qe = (nt) => {
       nt.key === "Escape" && de(!1);
     };
-    return document.addEventListener("mousedown", Re), document.addEventListener("touchstart", Re), document.addEventListener("keydown", qe), () => {
-      document.removeEventListener("mousedown", Re), document.removeEventListener("touchstart", Re), document.removeEventListener("keydown", qe);
+    return document.addEventListener("mousedown", Me), document.addEventListener("touchstart", Me), document.addEventListener("keydown", qe), () => {
+      document.removeEventListener("mousedown", Me), document.removeEventListener("touchstart", Me), document.removeEventListener("keydown", qe);
     };
   }, [oe, n]);
   const X = Lo(
-    (Re, qe) => {
+    (Me, qe) => {
       if (!F.current) return;
-      const nt = F.current.getBoundingClientRect(), xe = Math.max(0, Math.min(nt.width, Re - nt.left)), Me = Math.max(0, Math.min(nt.height, qe - nt.top)), we = Math.round(xe / nt.width * 100), Ze = Math.round((1 - Me / nt.height) * 100), Ue = { ...ge, s: we, v: Ze };
+      const nt = F.current.getBoundingClientRect(), xe = Math.max(0, Math.min(nt.width, Me - nt.left)), Re = Math.max(0, Math.min(nt.height, qe - nt.top)), we = Math.round(xe / nt.width * 100), Ze = Math.round((1 - Re / nt.height) * 100), Ue = { ...ge, s: we, v: Ze };
       Z(Ue), V(dd(Ue.h, we, Ze));
     },
     [ge, V]
-  ), te = (Re) => {
+  ), te = (Me) => {
     var Ze, Ue, Ct, Xe;
     if (c) return;
-    Re.cancelable && Re.type !== "touchstart" && Re.preventDefault();
-    const qe = Re.clientX ?? ((Ue = (Ze = Re.touches) == null ? void 0 : Ze[0]) == null ? void 0 : Ue.clientX), nt = Re.clientY ?? ((Xe = (Ct = Re.touches) == null ? void 0 : Ct[0]) == null ? void 0 : Xe.clientY);
+    Me.cancelable && Me.type !== "touchstart" && Me.preventDefault();
+    const qe = Me.clientX ?? ((Ue = (Ze = Me.touches) == null ? void 0 : Ze[0]) == null ? void 0 : Ue.clientX), nt = Me.clientY ?? ((Xe = (Ct = Me.touches) == null ? void 0 : Ct[0]) == null ? void 0 : Xe.clientY);
     qe !== void 0 && nt !== void 0 && X(qe, nt);
     const xe = (Nt) => {
       X(Nt.clientX, Nt.clientY);
-    }, Me = (Nt) => {
+    }, Re = (Nt) => {
       var Ot;
       Nt.cancelable && Nt.preventDefault();
       const ot = (Ot = Nt.touches) == null ? void 0 : Ot[0];
       ot && X(ot.clientX, ot.clientY);
     }, we = () => {
-      window.removeEventListener("mousemove", xe), window.removeEventListener("mouseup", we), window.removeEventListener("touchmove", Me), window.removeEventListener("touchend", we);
+      window.removeEventListener("mousemove", xe), window.removeEventListener("mouseup", we), window.removeEventListener("touchmove", Re), window.removeEventListener("touchend", we);
     };
-    window.addEventListener("mousemove", xe), window.addEventListener("mouseup", we), window.addEventListener("touchmove", Me, { passive: !1 }), window.addEventListener("touchend", we);
+    window.addEventListener("mousemove", xe), window.addEventListener("mouseup", we), window.addEventListener("touchmove", Re, { passive: !1 }), window.addEventListener("touchend", we);
   }, j = Lo(
-    (Re) => {
+    (Me) => {
       if (!U.current) return;
-      const qe = U.current.getBoundingClientRect(), nt = Math.max(0, Math.min(qe.width, Re - qe.left));
+      const qe = U.current.getBoundingClientRect(), nt = Math.max(0, Math.min(qe.width, Me - qe.left));
       let xe = Math.round(nt / qe.width * 360);
       xe >= 360 && (xe = 0);
-      const Me = { ...ge, h: xe };
-      Z(Me), V(dd(xe, Me.s, Me.v));
+      const Re = { ...ge, h: xe };
+      Z(Re), V(dd(xe, Re.s, Re.v));
     },
     [ge, V]
-  ), J = (Re) => {
+  ), J = (Me) => {
     var we, Ze;
     if (c) return;
-    Re.cancelable && Re.type !== "touchstart" && Re.preventDefault();
-    const qe = Re.clientX ?? ((Ze = (we = Re.touches) == null ? void 0 : we[0]) == null ? void 0 : Ze.clientX);
+    Me.cancelable && Me.type !== "touchstart" && Me.preventDefault();
+    const qe = Me.clientX ?? ((Ze = (we = Me.touches) == null ? void 0 : we[0]) == null ? void 0 : Ze.clientX);
     qe !== void 0 && j(qe);
     const nt = (Ue) => {
       j(Ue.clientX);
@@ -17963,24 +17963,24 @@ const Sx = [
       Ue.cancelable && Ue.preventDefault();
       const Ct = (Xe = Ue.touches) == null ? void 0 : Xe[0];
       Ct && j(Ct.clientX);
-    }, Me = () => {
-      window.removeEventListener("mousemove", nt), window.removeEventListener("mouseup", Me), window.removeEventListener("touchmove", xe), window.removeEventListener("touchend", Me);
+    }, Re = () => {
+      window.removeEventListener("mousemove", nt), window.removeEventListener("mouseup", Re), window.removeEventListener("touchmove", xe), window.removeEventListener("touchend", Re);
     };
-    window.addEventListener("mousemove", nt), window.addEventListener("mouseup", Me), window.addEventListener("touchmove", xe, { passive: !1 }), window.addEventListener("touchend", Me);
-  }, G = (Re) => {
-    const qe = Re.target.value.replace(/[^0-9A-Fa-f]/g, "").slice(0, 6);
+    window.addEventListener("mousemove", nt), window.addEventListener("mouseup", Re), window.addEventListener("touchmove", xe, { passive: !1 }), window.addEventListener("touchend", Re);
+  }, G = (Me) => {
+    const qe = Me.target.value.replace(/[^0-9A-Fa-f]/g, "").slice(0, 6);
     if (Te(qe), oz(`#${qe}`)) {
       const nt = `#${qe}`.toUpperCase();
       Z(tc(nt)), V(nt);
     }
-  }, pe = async (Re) => {
-    Re.stopPropagation();
+  }, pe = async (Me) => {
+    Me.stopPropagation();
     try {
       navigator.clipboard && (await navigator.clipboard.writeText(fe), ie(!0), setTimeout(() => ie(!1), 1500));
     } catch {
     }
-  }, be = async (Re) => {
-    if (Re.stopPropagation(), !!P0())
+  }, be = async (Me) => {
+    if (Me.stopPropagation(), !!P0())
       try {
         const nt = await new window.EyeDropper().open();
         if (nt && nt.sRGBHex) {
@@ -17989,25 +17989,25 @@ const Sx = [
         }
       } catch {
       }
-  }, Ae = (Re) => {
-    const qe = Hi(Re);
+  }, Ae = (Me) => {
+    const qe = Hi(Me);
     Z(tc(qe)), V(qe);
   }, Be = () => {
     c || de(!oe);
   }, $e = () => {
     if (!d) return null;
     if (me.isValidElement(d)) return d;
-    const Re = h || m || f;
+    const Me = h || m || f;
     return /* @__PURE__ */ W("label", { htmlFor: Y, className: It.labelRoot, children: [
       /* @__PURE__ */ v("span", { className: It.labelText, children: d }),
       _ ? /* @__PURE__ */ v("span", { className: It.labelRequired, children: " *" }) : null,
-      Re ? /* @__PURE__ */ v(
+      Me ? /* @__PURE__ */ v(
         Fn,
         {
           wide: g ? "very" : !0,
           hoverable: g,
           position: b || "top center",
-          content: Re,
+          content: Me,
           trigger: /* @__PURE__ */ v(ke, { name: "info circle", className: It.infoIcon })
         }
       ) : null
@@ -18021,14 +18021,14 @@ const Sx = [
     st,
     I
   ].filter(Boolean).join(" "), Ke = () => {
-    const Re = dd(ge.h, 100, 100), qe = `${ge.s}%`, nt = `${100 - ge.v}%`, xe = `${ge.h / 360 * 100}%`, Me = k && k.length > 0 ? k : Sx;
+    const Me = dd(ge.h, 100, 100), qe = `${ge.s}%`, nt = `${100 - ge.v}%`, xe = `${ge.h / 360 * 100}%`, Re = k && k.length > 0 ? k : Sx;
     return /* @__PURE__ */ W("div", { className: It.pickerCard, role: "dialog", "aria-label": "Selector de Color", children: [
       /* @__PURE__ */ W(
         "div",
         {
           ref: F,
           className: It.saturationBoard,
-          style: { backgroundColor: Re },
+          style: { backgroundColor: Me },
           onMouseDown: te,
           onTouchStart: te,
           children: [
@@ -18092,7 +18092,7 @@ const Sx = [
       ] }),
       S && /* @__PURE__ */ W("div", { className: It.presetsSection, children: [
         /* @__PURE__ */ v("span", { className: It.presetsTitle, children: "Colores sugeridos" }),
-        /* @__PURE__ */ v("div", { className: It.presetsGrid, children: Me.map((we) => {
+        /* @__PURE__ */ v("div", { className: It.presetsGrid, children: Re.map((we) => {
           const Ze = Hi(we), Ue = Ze === fe;
           return /* @__PURE__ */ v(
             "button",
@@ -18131,8 +18131,8 @@ const Sx = [
         tabIndex: c ? -1 : 0,
         className: `${It.inputTrigger} ${oe ? It.inputTriggerOpen : ""}`,
         onClick: Be,
-        onKeyDown: (Re) => {
-          (Re.key === "Enter" || Re.key === " ") && Be();
+        onKeyDown: (Me) => {
+          (Me.key === "Enter" || Me.key === " ") && Be();
         },
         "aria-label": "Abrir selector de color",
         "aria-expanded": oe,
@@ -18881,7 +18881,7 @@ const Nx = ({
       boolLabels: st,
       translate: et,
       colorLabel: Ke,
-      textColor: Re = "#000000",
+      textColor: Me = "#000000",
       stopDateHandler: qe = () => {
       },
       onClick: nt,
@@ -18889,8 +18889,8 @@ const Nx = ({
     } = j;
     if (xe && typeof xe == "function")
       return xe(J);
-    const Me = dn(pe, J, !1), we = M.isEmpty(Be) ? null : dn(Be, J), Ze = nc(_e, 768, tt, 10, 10), Ue = c({
-      value: Me,
+    const Re = dn(pe, J, !1), we = M.isEmpty(Be) ? null : dn(Be, J), Ze = nc(_e, 768, tt, 10, 10), Ue = c({
+      value: Re,
       format: Ae,
       endDate: we,
       stringLength: Ze,
@@ -18899,7 +18899,7 @@ const Nx = ({
       colorLabel: Ke,
       onClick: nt,
       rowData: J,
-      textColor: Re,
+      textColor: Me,
       boolLabels: st,
       stopDateHandler: qe
     });
@@ -18911,7 +18911,7 @@ const Nx = ({
         Xe,
         ":"
       ] }),
-      /* @__PURE__ */ v("span", { className: Tt.cardInlineValue, style: { textAlign: $e, color: Re }, children: Ue })
+      /* @__PURE__ */ v("span", { className: Tt.cardInlineValue, style: { textAlign: $e, color: Me }, children: Ue })
     ] });
   }, F = (j, J) => /* @__PURE__ */ v(Px, { rowData: j, columnsData: J, onHandlerTable: s, isPDF: f }), U = (j, J) => {
     let G = {};
@@ -18933,11 +18933,11 @@ const Nx = ({
           }
         ) }, "checkbox")
       ), M.map(h, (xe) => {
-        const Me = typeof xe == "string" ? xe : xe.key, we = typeof xe == "object" && xe.label !== void 0 ? xe.label : null, Ze = typeof xe == "object" && xe.format !== void 0 ? xe.format : null, Ue = M.find(t, (Ct) => Ct.key === Me && !Ct.multiple && !Ct.hidden);
+        const Re = typeof xe == "string" ? xe : xe.key, we = typeof xe == "object" && xe.label !== void 0 ? xe.label : null, Ze = typeof xe == "object" && xe.format !== void 0 ? xe.format : null, Ue = M.find(t, (Ct) => Ct.key === Re && !Ct.multiple && !Ct.hidden);
         if (Ue && !Ue.hidden && !Ue.multiple) {
           const Ct = Ze ? { ...Ue, format: Ze } : Ue, Xe = Ce(Ct, j, we);
           Xe && et.push(
-            /* @__PURE__ */ v("div", { className: Tt.cardLine1Item, children: Xe }, Me)
+            /* @__PURE__ */ v("div", { className: Tt.cardLine1Item, children: Xe }, Re)
           );
         }
       });
@@ -18978,15 +18978,15 @@ const Nx = ({
           );
           return;
         }
-        const Me = typeof xe == "string" ? xe : xe.key, we = typeof xe == "object" && xe.label !== void 0 ? xe.label : null, Ze = typeof xe == "object" && xe.format !== void 0 ? xe.format : null, Ue = M.find(t, (Xe) => Xe.key === Me && !Xe.multiple && !Xe.hidden);
+        const Re = typeof xe == "string" ? xe : xe.key, we = typeof xe == "object" && xe.label !== void 0 ? xe.label : null, Ze = typeof xe == "object" && xe.format !== void 0 ? xe.format : null, Ue = M.find(t, (Xe) => Xe.key === Re && !Xe.multiple && !Xe.hidden);
         if (Ue && !Ue.hidden && !Ue.multiple) {
           const Xe = Ze ? { ...Ue, format: Ze } : Ue, Nt = Ce(Xe, j, we);
           Nt && Ke.push(
-            /* @__PURE__ */ v("div", { className: Tt.cardLine2Item, children: Nt }, Me)
+            /* @__PURE__ */ v("div", { className: Tt.cardLine2Item, children: Nt }, Re)
           );
         }
       });
-      const Re = [];
+      const Me = [];
       M.map(g, (xe) => {
         var Ct;
         if (typeof xe == "object" && typeof xe.render == "function") {
@@ -19012,7 +19012,7 @@ const Nx = ({
               stopDateHandler: () => {
               }
             }));
-          ((xe.key === "id" || xe.label === "ID" || ((Ct = xe.key) == null ? void 0 : Ct.toLowerCase().includes("id"))) && !M.isEmpty(ot) && ot !== "-" && ot !== null && ot !== void 0 || !M.isEmpty(ot) && ot !== "-" && ot !== null && ot !== void 0) && Re.push(
+          ((xe.key === "id" || xe.label === "ID" || ((Ct = xe.key) == null ? void 0 : Ct.toLowerCase().includes("id"))) && !M.isEmpty(ot) && ot !== "-" && ot !== null && ot !== void 0 || !M.isEmpty(ot) && ot !== "-" && ot !== null && ot !== void 0) && Me.push(
             /* @__PURE__ */ v("div", { className: Tt.cardLine3Item, children: /* @__PURE__ */ W("div", { className: Tt.cardInlineField, children: [
               Nt && /* @__PURE__ */ W("span", { className: Tt.cardInlineLabel, children: [
                 Nt,
@@ -19023,11 +19023,11 @@ const Nx = ({
           );
           return;
         }
-        const Me = typeof xe == "string" ? xe : xe.key, we = typeof xe == "object" && xe.label !== void 0 ? xe.label : null, Ze = typeof xe == "object" && xe.format !== void 0 ? xe.format : null, Ue = M.find(t, (Xe) => Xe.key === Me && !Xe.multiple && !Xe.hidden);
+        const Re = typeof xe == "string" ? xe : xe.key, we = typeof xe == "object" && xe.label !== void 0 ? xe.label : null, Ze = typeof xe == "object" && xe.format !== void 0 ? xe.format : null, Ue = M.find(t, (Xe) => Xe.key === Re && !Xe.multiple && !Xe.hidden);
         if (Ue && !Ue.hidden && !Ue.multiple) {
           const Xe = Ze ? { ...Ue, format: Ze } : Ue, Nt = Ce(Xe, j, we);
-          Nt && Re.push(
-            /* @__PURE__ */ v("div", { className: Tt.cardLine3Item, children: Nt }, Me)
+          Nt && Me.push(
+            /* @__PURE__ */ v("div", { className: Tt.cardLine3Item, children: Nt }, Re)
           );
         }
       });
@@ -19068,11 +19068,11 @@ const Nx = ({
           );
           return;
         }
-        const Me = typeof xe == "string" ? xe : xe.key, we = typeof xe == "object" && xe.label !== void 0 ? xe.label : null, Ze = typeof xe == "object" && xe.format !== void 0 ? xe.format : null, Ue = M.find(t, (Xe) => Xe.key === Me && !Xe.multiple && !Xe.hidden);
+        const Re = typeof xe == "string" ? xe : xe.key, we = typeof xe == "object" && xe.label !== void 0 ? xe.label : null, Ze = typeof xe == "object" && xe.format !== void 0 ? xe.format : null, Ue = M.find(t, (Xe) => Xe.key === Re && !Xe.multiple && !Xe.hidden);
         if (Ue && !Ue.hidden && !Ue.multiple) {
           const Xe = Ze ? { ...Ue, format: Ze } : Ue, Nt = Ce(Xe, j, we);
           Nt && qe.push(
-            /* @__PURE__ */ v("div", { className: Tt.cardLine4Item, children: Nt }, Me)
+            /* @__PURE__ */ v("div", { className: Tt.cardLine4Item, children: Nt }, Re)
           );
         }
       });
@@ -19097,7 +19097,7 @@ const Nx = ({
             nt,
             !M.isEmpty(et) && /* @__PURE__ */ v("div", { className: Tt.cardLine1, children: et }),
             !M.isEmpty(Ke) && /* @__PURE__ */ v("div", { className: Tt.cardLine2, children: Ke }),
-            !M.isEmpty(Re) && /* @__PURE__ */ v("div", { className: Tt.cardLine3, children: Re }),
+            !M.isEmpty(Me) && /* @__PURE__ */ v("div", { className: Tt.cardLine3, children: Me }),
             !M.isEmpty(qe) && /* @__PURE__ */ v("div", { className: Tt.cardLine4, children: qe })
           ]
         },
@@ -19112,11 +19112,11 @@ const Nx = ({
         format: st,
         endDateKey: et = null,
         dataPosition: Ke = "left",
-        hidden: Re = !1,
+        hidden: Me = !1,
         stringLength: qe = 20,
         boolLabels: nt,
         translate: xe,
-        colorLabel: Me,
+        colorLabel: Re,
         textColor: we = "#000000",
         stopDateHandler: Ze = () => {
         },
@@ -19124,7 +19124,7 @@ const Nx = ({
         render: Ct,
         multiple: Xe = !1
       }) => {
-        if (Re || Xe) return null;
+        if (Me || Xe) return null;
         if (Ct && typeof Ct == "function")
           return /* @__PURE__ */ v("div", { className: Tt.cardField, children: Ct(j) }, $e);
         const Nt = dn($e, j, !1), ot = M.isEmpty(et) ? null : dn(et, j), Ot = nc(_e, 768, qe, 10, 10), Q = c({
@@ -19134,7 +19134,7 @@ const Nx = ({
           stringLength: Ot,
           key: $e,
           translate: xe,
-          colorLabel: Me,
+          colorLabel: Re,
           onClick: Ue,
           rowData: j,
           textColor: we,
@@ -23072,15 +23072,15 @@ function Mq({ children: e, ...t }) {
       const qe = le == null ? void 0 : le.width, nt = G.duration || 0, xe = qe ? Be / qe * Math.abs(Ae) : Be;
       st !== 0 ? (nt < xe ? Ke = Ke / xe * Math.max(nt, xe / 5) : qe && (Ke = Be / qe * (qe - Math.abs(Ae))), tt = oe(Ae) > 0 ? Wi : Yi) : Ke = Be / 2;
     }
-    let Re = 0;
-    tt === Wi ? Ce(oe(1)) ? Re = -st : (et = cr.NONE, Ke = Be) : tt === Yi && (Ce(oe(-1)) ? Re = st : (et = cr.NONE, Ke = Be)), Ke = Math.round(Ke), Y(() => {
+    let Me = 0;
+    tt === Wi ? Ce(oe(1)) ? Me = -st : (et = cr.NONE, Ke = Be) : tt === Yi && (Ce(oe(-1)) ? Me = st : (et = cr.NONE, Ke = Be)), Ke = Math.round(Ke), Y(() => {
       F(0), D(cr.NONE);
     }, Ke), Ne.current && se({
       rect: Ne.current.getBoundingClientRect(),
       index: w.globalIndex
     }), D(et), I(u1, {
       type: "swipe",
-      increment: Re,
+      increment: Me,
       duration: Ke,
       easing: $e
     });
@@ -24320,12 +24320,15 @@ const Jd = ({
         return oj(X, Be, $e);
       case "integerCurrency":
         return N0(X, !0, Be, $e);
-      case "number":
-        return Number.isNaN(X) || X === null ? "" : Number(X).toLocaleString("en-US");
+      case "number": {
+        if (X == null || X === "") return "";
+        const Me = Number(X);
+        return Number.isNaN(Me) ? "" : Me.toLocaleString("en-US");
+      }
       case "blankZero": {
         if (M.isArray(X) || typeof X == "string") {
-          const Re = X ? X.length : 0;
-          return Re === 0 ? "" : Re;
+          const Me = X ? X.length : 0;
+          return Me === 0 ? "" : Me;
         }
         return X === 0 ? "" : X;
       }
@@ -24342,18 +24345,18 @@ const Jd = ({
       case "colorLabel":
         return F(X, et);
       case "arrayTruncate": {
-        const Re = te.includes("[]?") ? ye(te, st) : X;
-        return Ee(Re, te);
+        const Me = te.includes("[]?") ? ye(te, st) : X;
+        return Ee(Me, te);
       }
       case "label":
         return _e(X, be, Ae, st, G, et);
       case "coloredText": {
-        let Re = "inherit";
+        let Me = "inherit";
         if (be)
           for (const nt of be)
-            nt.onName === X ? Re = nt.color : nt.default && Re === "inherit" && (Re = nt.default);
+            nt.onName === X ? Me = nt.color : nt.default && Me === "inherit" && (Me = nt.default);
         const qe = M.isEmpty(G) ? String(X) : sc(X, G);
-        return /* @__PURE__ */ v("span", { style: { color: Re, fontWeight: 500 }, children: qe });
+        return /* @__PURE__ */ v("span", { style: { color: Me, fontWeight: 500 }, children: qe });
       }
       case "longText":
         return de(X, tt);
@@ -24423,11 +24426,11 @@ const Jd = ({
       line2: st = {},
       stringLength: et = 20,
       hidden: Ke = !1,
-      translate: Re = {},
+      translate: Me = {},
       colorLabel: qe,
       textColor: nt = "#000000",
       style: xe = {},
-      stopDateHandler: Me = () => {
+      stopDateHandler: Re = () => {
       },
       render: we = null,
       valueGetter: Ze = null,
@@ -24490,7 +24493,7 @@ const Jd = ({
                 endDate: Xo,
                 stringLength: et,
                 key: j,
-                translate: Re,
+                translate: Me,
                 colorLabel: qe,
                 boolLabels: Ue,
                 rowData: V
@@ -24501,7 +24504,7 @@ const Jd = ({
                 endDate: Si,
                 stringLength: et,
                 key: j,
-                translate: Re,
+                translate: Me,
                 colorLabel: qe,
                 boolLabels: Ue,
                 rowData: V
@@ -24527,7 +24530,7 @@ const Jd = ({
                 endDate: M.get(qr, "endDate", null),
                 stringLength: et,
                 key: j,
-                translate: Re,
+                translate: Me,
                 colorLabel: qe,
                 boolLabels: Ue,
                 rowData: V
@@ -24543,12 +24546,12 @@ const Jd = ({
         stringLength: et,
         key: j,
         sum: X,
-        translate: Re,
+        translate: Me,
         colorLabel: qe,
         boolLabels: Ue,
         rowData: V,
         textColor: nt,
-        stopDateHandler: Me
+        stopDateHandler: Re
       }), pn = !e && ot > 0 && (typeof mt == "string" || typeof mt == "number") && String(mt).length > ot ? `${String(mt).slice(0, ot)}...` : mt;
       return /* @__PURE__ */ v(
         Yt.Cell,
@@ -24904,12 +24907,12 @@ var tS = { exports: {} };
                         var ve = function(st) {
                           var et = fe[st], Ke = et.getAttribute("src");
                           if (Ke) {
-                            var Re = new Image();
-                            Re.onload = function() {
+                            var Me = new Image();
+                            Me.onload = function() {
                               return oe(et);
-                            }, Re.onerror = function(qe, nt, xe, Me, we) {
+                            }, Me.onerror = function(qe, nt, xe, Re, we) {
                               return oe(et, ["Error loading <img>", et, "Error", we]);
-                            }, Re.src = Ke;
+                            }, Me.src = Ke;
                           } else oe(et, ['Found an <img> tag with an empty "src" attribute. This prevents pre-loading it. The <img> is:', et]);
                         };
                         for (H = 0; H < fe.length; H++) ve(H);
@@ -24918,15 +24921,15 @@ var tS = { exports: {} };
                           et.preload = "auto";
                           var Ke = et.getAttribute("poster");
                           if (Ke) {
-                            var Re = new Image();
-                            Re.onload = function() {
+                            var Me = new Image();
+                            Me.onload = function() {
                               return oe(et);
-                            }, Re.onerror = function(qe, nt, xe, Me, we) {
+                            }, Me.onerror = function(qe, nt, xe, Re, we) {
                               return oe(et, ["Error loading video poster", Ke, "for video", et, "Error:", we]);
-                            }, Re.src = Ke;
+                            }, Me.src = Ke;
                           } else et.readyState >= 2 ? oe(et) : (et.onloadeddata = function() {
                             return oe(et);
-                          }, et.onerror = function(qe, nt, xe, Me, we) {
+                          }, et.onerror = function(qe, nt, xe, Re, we) {
                             return oe(et, ["Error loading video", et, "Error", we]);
                           }, et.onstalled = function() {
                             return oe(et, ["Loading video stalled, skipping", et]);
@@ -24943,21 +24946,21 @@ var tS = { exports: {} };
                       if (P) for (var Be = document.querySelectorAll("style, link[rel~='stylesheet'], link[as='style']"), $e = function(st, et) {
                         var Ke = Be[st];
                         if (Ke.tagName.toLowerCase() === "style") {
-                          var Re = ie.createElement(Ke.tagName), qe = Ke.sheet;
+                          var Me = ie.createElement(Ke.tagName), qe = Ke.sheet;
                           if (qe) {
                             var nt = "";
                             try {
-                              for (var xe = qe.cssRules.length, Me = 0; Me < xe; ++Me) typeof qe.cssRules[Me].cssText == "string" && (nt += "".concat(qe.cssRules[Me].cssText, `\r
+                              for (var xe = qe.cssRules.length, Re = 0; Re < xe; ++Re) typeof qe.cssRules[Re].cssText == "string" && (nt += "".concat(qe.cssRules[Re].cssText, `\r
 `));
                             } catch {
                               x.logMessages(["A stylesheet could not be accessed. This is likely due to the stylesheet having cross-origin imports, and many browsers block script access to cross-origin stylesheets. See https://github.com/gregnb/react-to-print/issues/429 for details. You may be able to load the sheet by both marking the stylesheet with the cross `crossorigin` attribute, and setting the `Access-Control-Allow-Origin` header on the server serving the stylesheet. Alternatively, host the stylesheet on your domain to avoid this issue entirely.", Ke], "warning");
                             }
-                            Re.setAttribute("id", "react-to-print-".concat(st)), Y && Re.setAttribute("nonce", Y), Re.appendChild(ie.createTextNode(nt)), ie.head.appendChild(Re);
+                            Me.setAttribute("id", "react-to-print-".concat(st)), Y && Me.setAttribute("nonce", Y), Me.appendChild(ie.createTextNode(nt)), ie.head.appendChild(Me);
                           }
                         } else if (Ke.getAttribute("href")) if (Ke.hasAttribute("disabled")) x.logMessages(["`react-to-print` encountered a <link> tag with a `disabled` attribute and will ignore it. Note that the `disabled` attribute is deprecated, and some browsers ignore it. You should stop using it. https://developer.mozilla.org/en-US/docs/Web/HTML/Element/link#attr-disabled. The <link> is:", Ke], "warning"), oe(Ke);
                         else {
-                          for (var we = ie.createElement(Ke.tagName), Ze = (Me = 0, Ke.attributes.length); Me < Ze; ++Me) {
-                            var Ue = Ke.attributes[Me];
+                          for (var we = ie.createElement(Ke.tagName), Ze = (Re = 0, Ke.attributes.length); Re < Ze; ++Re) {
+                            var Ue = Ke.attributes[Re];
                             Ue && we.setAttribute(Ue.nodeName, Ue.nodeValue || "");
                           }
                           we.onload = function() {
@@ -25793,7 +25796,7 @@ lS.propTypes = {
   fieldIndex: i.oneOfType([i.number, i.string]),
   id: i.oneOfType([i.number, i.string])
 };
-const cK = "_container_1uh18_1", uK = "_containerUser_1uh18_11", dK = "_containerLeft_1uh18_19", fK = "_containerRight_1uh18_25", pK = "_headerTitle_1uh18_39", hK = "_containerCenter_1uh18_49", mK = "_tableContainer_1uh18_61", la = {
+const cK = "_container_1qh5n_1", uK = "_containerUser_1qh5n_11", dK = "_containerLeft_1qh5n_19", fK = "_containerRight_1qh5n_25", pK = "_headerTitle_1qh5n_39", hK = "_containerCenter_1qh5n_49", mK = "_tableContainer_1qh5n_93", la = {
   container: cK,
   containerUser: uK,
   containerLeft: dK,
@@ -25999,16 +26002,16 @@ const gK = "_container_1t110_9", vK = "_inline_1t110_31", yK = "_labelRow_1t110_
     if (!Ae) return !0;
     const Fe = Ae.toLowerCase().trim(), ht = String(Q.text || Q.label || "").toLowerCase(), at = String(Q.subtitle || Q.email || Q.description || "").toLowerCase();
     return ht.includes(Fe) || at.includes(Fe);
-  }) : [], Re = (Q, Fe = Be, ht = $e) => {
+  }) : [], Me = (Q, Fe = Be, ht = $e) => {
     _ && _(Q, { field: Fe, selected: ht, name: fe });
   }, qe = (Q) => {
     const Fe = Q.target.value;
     Ee || Ce(Fe), tt && (te(!0), J(0)), x > 0 ? (be.current && clearTimeout(be.current), be.current = setTimeout(() => {
-      Re(Fe);
-    }, x)) : Re(Fe);
+      Me(Fe);
+    }, x)) : Me(Fe);
   }, nt = (Q) => {
     const Fe = Q.value;
-    Te || U(Fe), V(!1), w && w(Fe, Q), Re(Ae, Fe, $e), pe.current && pe.current.focus();
+    Te || U(Fe), V(!1), w && w(Fe, Q), Me(Ae, Fe, $e), pe.current && pe.current.focus();
   }, xe = (Q) => {
     const Fe = Q.value;
     let ht;
@@ -26016,7 +26019,7 @@ const gK = "_container_1t110_9", vK = "_inline_1t110_31", yK = "_labelRow_1t110_
       const at = h.filter((mt) => ht.includes(mt.value));
       E(m ? ht : Fe, m ? at : Q);
     }
-  }, Me = (Q, Fe) => {
+  }, Re = (Q, Fe) => {
     if (Q.stopPropagation(), S) return;
     const ht = $e.filter((at) => at !== Fe);
     if (_e || B(ht), E) {
@@ -26024,7 +26027,7 @@ const gK = "_container_1t110_9", vK = "_inline_1t110_31", yK = "_labelRow_1t110_
       E(m ? ht : null, m ? at : null);
     }
   }, we = () => {
-    S || (be.current && clearTimeout(be.current), Ee || Ce(""), _e || B([]), Re("", Be, []), E && tt && E(m ? [] : null, m ? [] : null), D && D(), pe.current && pe.current.focus());
+    S || (be.current && clearTimeout(be.current), Ee || Ce(""), _e || B([]), Me("", Be, []), E && tt && E(m ? [] : null, m ? [] : null), D && D(), pe.current && pe.current.focus());
   }, Ze = () => {
     S || N && N({ query: Ae, field: Be, selected: $e });
   }, Ue = (Q) => {
@@ -26117,7 +26120,7 @@ const gK = "_container_1t110_9", vK = "_inline_1t110_31", yK = "_labelRow_1t110_
                             className: je.chipRemove,
                             "aria-label": `Quitar ${Fe}`,
                             onClick: (ht) => {
-                              Me(ht, Q.value);
+                              Re(ht, Q.value);
                             },
                             children: "×"
                           }
@@ -27257,8 +27260,8 @@ const KX = "_mainContainer_u03w9_1", ZX = "_searchContainer_u03w9_19", XX = "_se
   }, te = qt(), j = qt();
   Lt(() => {
     if (de) {
-      const Me = GX(m, ce, D);
-      Ne(Me.dataExel), ge(Me.columnExel);
+      const Re = GX(m, ce, D);
+      Ne(Re.dataExel), ge(Re.columnExel);
     }
     Z && setTimeout(() => {
       J(), oe(!1);
@@ -27268,12 +27271,12 @@ const KX = "_mainContainer_u03w9_1", ZX = "_searchContainer_u03w9_19", XX = "_se
       j.current.link.click(), Ee(!1);
     });
   }, [K, fe]), Lt(() => {
-    const Me = st();
-    ye([...Me, ...b]);
-    let we = ij([...Me, ...b], "label", "key");
+    const Re = st();
+    ye([...Re, ...b]);
+    let we = ij([...Re, ...b], "label", "key");
     t.allEnabled && (we = [{ key: 0, text: "Todos", value: "all" }, ...we]), Y(we), M.isEmpty(t.searchString) || (I(t.searchString), tt({
       newField: t.field || "all",
-      searchableI: Me,
+      searchableI: Re,
       newSearchQuery: t.searchString
     })), M.isEmpty(t.field) || q(t.field);
   }, [n, b]), Lt(() => {
@@ -27281,24 +27284,24 @@ const KX = "_mainContainer_u03w9_1", ZX = "_searchContainer_u03w9_19", XX = "_se
   }, [x]);
   const J = Cv.useReactToPrint({
     content: () => te.current
-  }), G = O || Z || !!M.get(e, "loadingPDF", !1), pe = O || de || !!M.get(e, "loadingExcel", !1), be = async (Me = n, we = null) => {
+  }), G = O || Z || !!M.get(e, "loadingPDF", !1), pe = O || de || !!M.get(e, "loadingExcel", !1), be = async (Re = n, we = null) => {
     const Ze = M.get(e, "onPrint", null);
     if (typeof Ze == "function") {
       oe(!0);
       try {
-        await Ze(Me, we);
+        await Ze(Re, we);
       } finally {
         oe(!1);
       }
       return;
     }
     h && (oe(!0), h({ ...d, rows: g, page: 1 }, !0));
-  }, Ae = async (Me = n, we = null) => {
+  }, Ae = async (Re = n, we = null) => {
     const Ze = M.get(e, "onExcel", null);
     if (typeof Ze == "function") {
       Ee(!0);
       try {
-        await Ze(Me, we);
+        await Ze(Re, we);
       } finally {
         Ee(!1);
       }
@@ -27321,7 +27324,7 @@ const KX = "_mainContainer_u03w9_1", ZX = "_searchContainer_u03w9_19", XX = "_se
       }
       await Ae(n, null);
     }
-  }, tt = ({ value: Me = d, newField: we = ne, searchableI: Ze = !1, newSearchQuery: Ue = P }) => {
+  }, tt = ({ value: Re = d, newField: we = ne, searchableI: Ze = !1, newSearchQuery: Ue = P }) => {
     let Ct = ie;
     Ze && (Ct = Ze);
     const Xe = M.pick(d, ["rows", "orderKey", "orderDir"]), Nt = ei(we);
@@ -27340,17 +27343,17 @@ const KX = "_mainContainer_u03w9_1", ZX = "_searchContainer_u03w9_19", XX = "_se
     M.isEmpty(Ue) || (Ot = {
       ...Ot,
       [Nt]: Ue
-    }), M.isEmpty(Me) && (Ot = { ...Xe, page: 1, fields: ot }), f(Ot), h && h(Ot);
+    }), M.isEmpty(Re) && (Ot = { ...Xe, page: 1, fields: ot }), f(Ot), h && h(Ot);
   }, st = () => {
-    let Me = [];
+    let Re = [];
     return n.forEach((we) => {
-      !we.hidden && !we.action && !we.multiple && (we.twoLines ? (M.get(we.line1, "canFilter", !0) && (Me = [...Me, we.line1]), M.get(we.line2, "canFilter", !0) && (Me = [...Me, we.line2])) : M.get(we, "canFilter", !0) && (Me = [...Me, we]));
-    }), Me;
+      !we.hidden && !we.action && !we.multiple && (we.twoLines ? (M.get(we.line1, "canFilter", !0) && (Re = [...Re, we.line1]), M.get(we.line2, "canFilter", !0) && (Re = [...Re, we.line2])) : M.get(we, "canFilter", !0) && (Re = [...Re, we]));
+    }), Re;
   }, et = () => {
     tt({});
   }, Ke = () => {
-    let Me = null;
-    return M.isEmpty(u) || (Me = M.map(u, (we, Ze) => {
+    let Re = null;
+    return M.isEmpty(u) || (Re = M.map(u, (we, Ze) => {
       switch (we.componentType) {
         case "input":
           return /* @__PURE__ */ W(
@@ -27507,18 +27510,18 @@ const KX = "_mainContainer_u03w9_1", ZX = "_searchContainer_u03w9_19", XX = "_se
             Ze
           );
       }
-    })), /* @__PURE__ */ v("div", { className: Bt.renderTopButtonsContainer, children: Me });
-  }, Re = () => {
+    })), /* @__PURE__ */ v("div", { className: Bt.renderTopButtonsContainer, children: Re });
+  }, Me = () => {
     et(), _e({}), N(!1);
   }, qe = () => {
     tt({ value: {} });
   }, nt = Lo(
-    M.debounce((Me, we) => {
-      tt({ newSearchQuery: Me, newField: we });
+    M.debounce((Re, we) => {
+      tt({ newSearchQuery: Re, newField: we });
     }, 500),
     [ne, ie, d]
-  ), xe = (Me) => {
-    I(Me), nt(Me, ne);
+  ), xe = (Re) => {
+    I(Re), nt(Re, ne);
   };
   return /* @__PURE__ */ W(Ln, { children: [
     /* @__PURE__ */ W("div", { className: k ? `${Bt.mainContainer} ${k}` : Bt.mainContainer, children: [
@@ -27542,15 +27545,15 @@ const KX = "_mainContainer_u03w9_1", ZX = "_searchContainer_u03w9_19", XX = "_se
                 placeholder: M.get(t, "placeholder", "Buscar..."),
                 fields: $,
                 fieldValue: ne,
-                onFieldChange: (Me) => {
-                  q(Me), M.isEmpty(P) || (nt.cancel(), tt({ newField: Me }));
+                onFieldChange: (Re) => {
+                  q(Re), M.isEmpty(P) || (nt.cancel(), tt({ newField: Re }));
                 },
                 value: P,
-                onChange: (Me) => {
-                  xe(Me);
+                onChange: (Re) => {
+                  xe(Re);
                 },
-                onSearch: ({ query: Me, field: we }) => {
-                  nt.cancel(), tt({ newSearchQuery: Me, newField: we });
+                onSearch: ({ query: Re, field: we }) => {
+                  nt.cancel(), tt({ newSearchQuery: Re, newField: we });
                 },
                 onClear: () => {
                   nt.cancel(), qe();
@@ -27563,18 +27566,18 @@ const KX = "_mainContainer_u03w9_1", ZX = "_searchContainer_u03w9_19", XX = "_se
                 type: "button",
                 title: "Filtro avanzado",
                 disabled: M.get(t, "searchDisabled", !1),
-                className: `${Bt.filterButton} ${Object.values(Te || {}).some((Me) => typeof Me == "boolean" || typeof Me == "number" || !M.isEmpty(Me)) ? Bt.filterButtonActive : ""} ${M.get(t, "hideOnMobile", !1) ? Bt.hideOnMobile : ""}`,
+                className: `${Bt.filterButton} ${Object.values(Te || {}).some((Re) => typeof Re == "boolean" || typeof Re == "number" || !M.isEmpty(Re)) ? Bt.filterButtonActive : ""} ${M.get(t, "hideOnMobile", !1) ? Bt.hideOnMobile : ""}`,
                 onClick: () => {
                   le(!0);
                 },
                 children: [
                   /* @__PURE__ */ v(ke, { className: Bt.filterButtonIcon, name: "sliders horizontal" }),
                   /* @__PURE__ */ v("span", { className: Bt.filterButtonText, children: "Filtros" }),
-                  Object.values(Te || {}).filter((Me) => typeof Me == "boolean" || typeof Me == "number" || !M.isEmpty(Me)).length > 0 && /* @__PURE__ */ v("span", { className: Bt.filterCountBadge, children: Object.values(Te || {}).filter((Me) => typeof Me == "boolean" || typeof Me == "number" || !M.isEmpty(Me)).length })
+                  Object.values(Te || {}).filter((Re) => typeof Re == "boolean" || typeof Re == "number" || !M.isEmpty(Re)).length > 0 && /* @__PURE__ */ v("span", { className: Bt.filterCountBadge, children: Object.values(Te || {}).filter((Re) => typeof Re == "boolean" || typeof Re == "number" || !M.isEmpty(Re)).length })
                 ]
               }
             ),
-            E && /* @__PURE__ */ W(Rt, { type: "button", className: Bt.clearButton, onClick: Re, children: [
+            E && /* @__PURE__ */ W(Rt, { type: "button", className: Bt.clearButton, onClick: Me, children: [
               /* @__PURE__ */ v(ke, { name: "times circle outline" }),
               "Limpiar filtros"
             ] })
@@ -27650,9 +27653,9 @@ const KX = "_mainContainer_u03w9_1", ZX = "_searchContainer_u03w9_19", XX = "_se
         onClose: () => {
           F({ open: !1, type: "pdf" });
         },
-        onConfirm: (Me, we) => {
+        onConfirm: (Re, we) => {
           const Ze = Ce.type;
-          H(Me), se(we), F({ open: !1, type: "pdf" }), Ze === "excel" ? Ae(Me, we) : be(Me, we);
+          H(Re), se(we), F({ open: !1, type: "pdf" }), Ze === "excel" ? Ae(Re, we) : be(Re, we);
         }
       }
     ),
@@ -27670,7 +27673,7 @@ const KX = "_mainContainer_u03w9_1", ZX = "_searchContainer_u03w9_19", XX = "_se
         formData: Te,
         setFormData: _e,
         setIsClearButton: N,
-        clearFilter: Re
+        clearFilter: Me
       }
     )
   ] });
@@ -28363,12 +28366,12 @@ const dee = "_attachmentsContainer_4kv5c_1", fee = "_attachment_4kv5c_1", pee = 
         }
       else
         Ke = await _e(tt);
-      const Re = st ? "image" : x0(tt.name, tt.type);
+      const Me = st ? "image" : x0(tt.name, tt.type);
       be = [...be, Ke], Ae = [
         ...Ae,
         {
           link: URL.createObjectURL(tt),
-          type: Re,
+          type: Me,
           isLocal: !0,
           name: tt.name,
           mime: tt.type
@@ -29087,14 +29090,14 @@ const mte = "_input_1h673_1", gte = "_actionMiddle_1h673_121", vte = "_actionMid
     te,
     Ce
   ]);
-  const Re = (at) => {
+  const Me = (at) => {
     if (!M.isEmpty(g)) {
       const mt = { name: m, value: typeof g == "string" ? g.trim() : g };
       $ && $({ ...at, target: mt }, mt);
     }
   }, qe = (at) => {
     const { key: mt } = at;
-    mt === "Enter" && (at.preventDefault(), Re(at), Y && Y(at));
+    mt === "Enter" && (at.preventDefault(), Me(at), Y && Y(at));
   }, nt = () => {
     const at = pe === "password", mt = at ? "text" : "password", pn = at ? "eye" : "eye slash";
     be(mt), Be(pn);
@@ -29111,7 +29114,7 @@ const mte = "_input_1h673_1", gte = "_actionMiddle_1h673_121", vte = "_actionMid
     tt(!0), et(!0), h && h(mt, at), Ke.current && clearTimeout(Ke.current), Ke.current = setTimeout(() => {
       tt(!1);
     }, 1600);
-  }, Me = async (at) => {
+  }, Re = async (at) => {
     if (at.preventDefault(), F)
       return;
     let mt;
@@ -29133,7 +29136,7 @@ const mte = "_input_1h673_1", gte = "_actionMiddle_1h673_121", vte = "_actionMid
   }, Ze = () => {
     G(!0);
   }, Ue = (at) => {
-    Re(at), G(!1);
+    Me(at), G(!1);
   }, Ct = (at) => at ? I ? J ? yn.actionRoundedLastFocused : yn.actionRoundedLast : J ? yn.actionLastFocused : yn.actionLast : J ? yn.actionMiddleFocused : yn.actionMiddle, Xe = () => {
     if (!w) return;
     if (me.isValidElement(w)) return w;
@@ -29282,7 +29285,7 @@ const mte = "_input_1h673_1", gte = "_actionMiddle_1h673_121", vte = "_actionMid
               Rt,
               {
                 className: `${Ct(!0)} ${yn.actionIconOnly}`,
-                onClick: Me,
+                onClick: Re,
                 tabIndex: -1,
                 "aria-label": c || "Generar",
                 children: /* @__PURE__ */ v(ke, { name: "exchange" })
@@ -30214,9 +30217,9 @@ const _S = [
   className: Ee = "",
   style: Te
 }) => {
-  const _e = sne(e), ie = o !== void 0, ye = !!(D || k || S || x || O === "Watch" || O === "watch" || C === "Watch" || C === "watch"), [Ce, F] = He(() => s !== void 0 ? s : ""), U = ie ? o : Ce, H = Qn(() => une(U, _e, oe), [U, _e, oe]), [B, se] = He(!1), [ve, ce] = He("days"), [V, X] = He(() => H ? H.clone() : ze()), [te, j] = He(() => H ? H.clone() : ze().startOf("minute")), [J, G] = He(!1), [pe, be] = He(!1), [Ae, Be] = He(!1), [$e, tt] = He(null), st = qt(null), et = qt(null), Ke = qt(null), Re = qt(null), qe = qt(null), nt = H ? W1(H, _e, Z, ge) : "", [xe, Me] = He(nt);
+  const _e = sne(e), ie = o !== void 0, ye = !!(D || k || S || x || O === "Watch" || O === "watch" || C === "Watch" || C === "watch"), [Ce, F] = He(() => s !== void 0 ? s : ""), U = ie ? o : Ce, H = Qn(() => une(U, _e, oe), [U, _e, oe]), [B, se] = He(!1), [ve, ce] = He("days"), [V, X] = He(() => H ? H.clone() : ze()), [te, j] = He(() => H ? H.clone() : ze().startOf("minute")), [J, G] = He(!1), [pe, be] = He(!1), [Ae, Be] = He(!1), [$e, tt] = He(null), st = qt(null), et = qt(null), Ke = qt(null), Me = qt(null), qe = qt(null), nt = H ? W1(H, _e, Z, ge) : "", [xe, Re] = He(nt);
   Lt(() => {
-    Ae || Me(nt);
+    Ae || Re(nt);
   }, [nt, Ae]), Lt(() => {
     H && (X(H.clone()), j(H.clone()));
   }, [U]);
@@ -30234,7 +30237,7 @@ const _S = [
     if (!B) return;
     we();
     const Pe = requestAnimationFrame(() => {
-      we(), [Re.current, qe.current].forEach((ut) => {
+      we(), [Me.current, qe.current].forEach((ut) => {
         if (!ut) return;
         const vt = ut.querySelector('[data-selected="true"]');
         vt && (ut.scrollTop = Math.max(0, vt.offsetTop - ut.clientHeight / 2 + vt.clientHeight / 2));
@@ -30271,10 +30274,10 @@ const _S = [
       return ut;
     });
   }, Ct = (Pe) => {
-    Pe.stopPropagation(), !ye && (Be(!1), tt(null), Me(""), Ze(null, Pe), c && c());
+    Pe.stopPropagation(), !ye && (Be(!1), tt(null), Re(""), Ze(null, Pe), c && c());
   }, Xe = (Pe) => !(!Pe || !Pe.isValid() || _e !== "time" && Vi(Pe, q, re) || _e !== "date" && gd(Pe.hour(), Pe.minute(), le, K)), Nt = () => {
     requestAnimationFrame(() => {
-      [Re.current, qe.current].forEach((Pe) => {
+      [Me.current, qe.current].forEach((Pe) => {
         if (!Pe) return;
         const ut = Pe.querySelector('[data-selected="true"]');
         ut && (Pe.scrollTop = Math.max(0, ut.offsetTop - Pe.clientHeight / 2 + ut.clientHeight / 2));
@@ -30283,7 +30286,7 @@ const _S = [
   }, ot = (Pe) => {
     if (ye) return;
     const ut = Pe.target.value;
-    if (Be(!0), Me(ut), !ut.trim()) {
+    if (Be(!0), Re(ut), !ut.trim()) {
       tt(null), Ze(null, Pe);
       return;
     }
@@ -30300,11 +30303,11 @@ const _S = [
     Be(!1), tt(null);
     const ut = xe.trim();
     if (!ut) {
-      H && Ze(null, Pe), Me("");
+      H && Ze(null, Pe), Re("");
       return;
     }
     const vt = H1(ut, _e, ge, oe, !0), At = vt && _e === "time" ? Va(vt, le, K) : vt;
-    At && Xe(At) ? (X(At.clone()), j(At.clone()), Ze(At, Pe), Me(W1(At, _e, Z, ge))) : Me(nt);
+    At && Xe(At) ? (X(At.clone()), j(At.clone()), Ze(At, Pe), Re(W1(At, _e, Z, ge))) : Re(nt);
   }, Q = (Pe, ut) => {
     if (Vi(Pe, q, re)) return;
     const vt = H || te, At = Pe.clone().hour(vt.hour()).minute(vt.minute()).second(0);
@@ -30534,7 +30537,7 @@ const _S = [
                   /* @__PURE__ */ W("div", { className: it.timeColumns, children: [
                     /* @__PURE__ */ W("div", { className: it.timeColumn, children: [
                       /* @__PURE__ */ v("div", { className: it.timeColLabel, children: "Hr" }),
-                      /* @__PURE__ */ v("div", { ref: Re, className: it.timeScrollList, children: Zf.map((Pe) => {
+                      /* @__PURE__ */ v("div", { ref: Me, className: it.timeScrollList, children: Zf.map((Pe) => {
                         const ut = ge ? uc(Pe, ms) : Pe, vt = vd(ut, le, K), At = Kf && (ge ? Gf === Pe : Ti === Pe);
                         return /* @__PURE__ */ v(
                           "button",

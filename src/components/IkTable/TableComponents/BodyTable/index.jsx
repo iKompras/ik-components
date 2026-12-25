@@ -335,9 +335,12 @@ const BodyTable = ({
 			case "integerCurrency":
 				return currencyFormat(value, true, widthZero, nullToZero);
 
-			case "number":
-				if (Number.isNaN(value) || value === null) return "";
-				return Number(value).toLocaleString("en-US");
+			case "number": {
+				if (value === undefined || value === null || value === "") return "";
+				const numericValue = Number(value);
+				if (Number.isNaN(numericValue)) return "";
+				return numericValue.toLocaleString("en-US");
+			}
 
 			case "blankZero": {
 				if (isArray(value) || typeof value === "string") {
