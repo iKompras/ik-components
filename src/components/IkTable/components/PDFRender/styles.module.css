@@ -26,6 +26,22 @@
 	display: flex;
 	justify-content: center;
 	align-items: center;
+	text-align: center;
+}
+
+.containerCenter :global(.ui.header) {
+	font-size: 1.65rem !important;
+	font-weight: 700 !important;
+	color: #0f172a !important;
+	line-height: 1.2 !important;
+	margin: 0 0 0.5rem 0 !important;
+}
+
+.containerCenter :global(.ui.header .sub.header) {
+	font-size: 0.95rem !important;
+	font-weight: 400 !important;
+	color: #475569 !important;
+	margin-top: 0.25rem !important;
 }
 
 .tableContainer {
