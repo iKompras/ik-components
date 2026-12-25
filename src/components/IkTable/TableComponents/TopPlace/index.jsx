@@ -429,37 +429,35 @@ const TopPlace = ({
 							width: get(searcher, "width", "100%"),
 						}}>
 						<div className={styles.searchWrapper}>
-							{!isClearButton && (
-								<FilterSelector
-									className={styles.searchInput}
-									name="searchString"
-									compact
-									loading={loading}
-									disabled={get(searcher, "searchDisabled", false)}
-									placeholder={get(searcher, "placeholder", "Buscar...")}
-									fields={searchOptions}
-									fieldValue={searchField}
-									onFieldChange={(nextField) => {
-										setSearchField(nextField);
-										if (!isEmpty(searchQuery)) {
-											debouncedFilter.cancel();
-											filterHandler({ newField: nextField });
-										}
-									}}
-									value={searchQuery}
-									onChange={(nextQuery) => {
-										handleInput(nextQuery);
-									}}
-									onSearch={({ query, field }) => {
+							<FilterSelector
+								className={styles.searchInput}
+								name="searchString"
+								compact
+								loading={loading}
+								disabled={get(searcher, "searchDisabled", false)}
+								placeholder={get(searcher, "placeholder", "Buscar...")}
+								fields={searchOptions}
+								fieldValue={searchField}
+								onFieldChange={(nextField) => {
+									setSearchField(nextField);
+									if (!isEmpty(searchQuery)) {
 										debouncedFilter.cancel();
-										filterHandler({ newSearchQuery: query, newField: field });
-									}}
-									onClear={() => {
-										debouncedFilter.cancel();
-										onClear();
-									}}
-								/>
-							)}
+										filterHandler({ newField: nextField });
+									}
+								}}
+								value={searchQuery}
+								onChange={(nextQuery) => {
+									handleInput(nextQuery);
+								}}
+								onSearch={({ query, field }) => {
+									debouncedFilter.cancel();
+									filterHandler({ newSearchQuery: query, newField: field });
+								}}
+								onClear={() => {
+									debouncedFilter.cancel();
+									onClear();
+								}}
+							/>
 							{get(searcher, "filterButton", true) && (
 								<Button
 									type="button"
